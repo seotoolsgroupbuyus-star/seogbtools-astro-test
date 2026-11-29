@@ -10,6 +10,11 @@ if (!fs.existsSync(archive)) {
   process.exit(1);
 }
 execFileSync('unzip', ['-o', archive, '-d', dir], { stdio: 'inherit' });
+const batch1 = path.join(dir, 'seogbtools-batch-1-product-images.zip');
+if (fs.existsSync(batch1)) {
+  execFileSync('unzip', ['-o', batch1, '-d', dir], { stdio: 'inherit' });
+  execFileSync('unzip', ['-l', batch1], { stdio: 'inherit' });
+}
 const renames = [
   ['ChatGPT Image Nov 29, 2026, 09_47_59 PM-1.png', 'ahrefs-group-buy-cover.png'],
   ['ChatGPT Image Nov 29, 2026, 09_48_02 PM-2.png', 'semrush-group-buy-cover.png'],
