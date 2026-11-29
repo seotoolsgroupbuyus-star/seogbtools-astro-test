@@ -283,6 +283,17 @@ content:
       - { name: slug, type: string, required: true }
       - { name: catalogReviewRequired, type: boolean }
       - { name: referenceSource, type: string }
+      - { name: image, label: Plan Artwork, type: image, options: { media: site_images } }
+      - { name: accent, label: Accent Color, type: string }
+      - { name: audience, label: Intended Audience, type: string }
+      - { name: features, type: string, list: true }
+      - name: faq
+        label: Plan FAQs
+        type: object
+        list: true
+        fields:
+          - { name: question, type: string }
+          - { name: answer, type: text }
   - name: faqs
     label: FAQs
     type: file
