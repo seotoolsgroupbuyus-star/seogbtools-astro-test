@@ -114,3 +114,8 @@
 
 /* Option 3 matching square wordmark */
 .sgb-brand-center .sgb-brand-logo{width:60px!important;height:60px!important;object-fit:contain}.sgb-footer-brand .sgb-brand-logo{width:94px!important;height:94px!important;object-fit:contain}@media(max-width:420px){.sgb-brand-center .sgb-brand-logo{width:48px!important;height:48px!important}}
+
+/* Member portal actions in shared header */
+.sgb-auth-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.sgb-site-header .sgb-auth-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none}.sgb-site-header .sgb-auth-login{border:1px solid #757575;color:#fff!important;background:transparent}.sgb-site-header .sgb-auth-login:hover{border-color:#c5fa72;color:#c5fa72!important}.sgb-site-header .sgb-auth-signup{background:#c5fa72;color:#191919!important;border:1px solid #c5fa72}.sgb-site-header .sgb-auth-signup:hover{background:#dcff9f}.sgb-site-header .sgb-auth-actions a:focus-visible{outline:2px solid #c5fa72;outline-offset:3px}.sgb-mobile-menu .sgb-auth-actions{padding-top:12px;border-top:1px solid #555}.sgb-mobile-menu .sgb-auth-actions a{flex:1}
+@media(min-width:1001px) and (max-width:1400px){.sgb-site-header__pill{gap:14px!important}.sgb-nav-left{gap:8px 12px!important}.sgb-nav-right{gap:8px!important}.sgb-site-header .sgb-auth-actions a{padding-inline:12px}}
+@media(max-width:1000px){.sgb-nav-right>.sgb-auth-actions{display:none}.sgb-mobile-menu .sgb-auth-actions{display:flex}}
