@@ -5,12 +5,10 @@
   "type": "module",
   "scripts": {
     "prepare:content": "node scripts/build.mjs",
-    "build": "npm run prepare:content && astro build",
-    "dev": "npm run prepare:content && astro dev",
+    "build": "node scripts/extract-site-images.mjs && npm run prepare:content && astro build",
+    "dev": "node scripts/extract-site-images.mjs && npm run prepare:content && astro dev",
     "preview": "astro preview",
-    "test:content": "npm run prepare:content && node scripts/verify.mjs",
-    "prebuild": "node scripts/extract-site-images.mjs",
-    "predev": "node scripts/extract-site-images.mjs"
+    "test:content": "npm run prepare:content && node scripts/verify.mjs"
   },
   "dependencies": {
     "astro": "^5.16.0",
