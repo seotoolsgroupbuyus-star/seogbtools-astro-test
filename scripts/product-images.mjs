@@ -91,6 +91,15 @@ function scoreProduct(e,p){
 }
 // Known legacy product names differ from filenames in the original archive.
 const verifiedAliases={
+ 'authority-labs-group-buy':'/assets/images/site/authority_labs_seo_dashboard.png',
+ 'keywords-everywhere-group-buy':'/assets/images/site/keywords_everywhere_seo_tool_dashboard.png',
+ 'lsigraph-group-buy-cheap-price-starting-from-4-95-month':'/assets/images/site/lsigraph_seo_content_planner.png',
+ 'keyword-eye-group-buy':'/assets/images/site/keyword_eye_research_intent_dashboard.png',
+ 'seobility-group-buy':'/assets/images/site/seobility_site_audit_dashboard_cover.png',
+ 'seoptimer-group-buy-affordable-seo-tools-for-your-business':'/assets/images/site/seoptimer_seo_audit_dashboard_cover.png',
+ 'surfer-seo-group-buy':'/assets/images/site/surfer_seo_content_optimization_showcase.png',
+ 'woorank-group-buy':'/assets/images/site/woorank_seo_dashboard_showcase.png',
+
  'deepflush-group-buy':'/assets/images/site/Deepflush.png',
  'epidemicsound-group-buy':'/assets/images/original/11/epidemic-product-cover.webp',
  'pipio-group-buy':'/assets/images/site/Pipio-.png',
