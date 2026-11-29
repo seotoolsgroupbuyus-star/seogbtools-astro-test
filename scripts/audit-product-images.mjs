@@ -45,4 +45,11 @@ fs.writeFileSync(out,JSON.stringify({date:new Date().toISOString(),stats,records
 console.log('PRODUCT_IMAGE_AUDIT_SUMMARY',JSON.stringify(stats));
 for(const x of records)console.log('PRODUCT_IMAGE_AUDIT_RECORD',JSON.stringify({slug:x.slug,kind:x.kind,http:x.http,contentType:x.contentType,local:x.localExists,candidates:x.candidates,image:x.image}));
 console.log('JSON REPORT:',out);
-if(records.length!==203)process.exitCode=1;
+// Original catalog minimum plus every CMS plan must be present.
+const plans=JSON.parse(fs.readFileSync(path.join(root,'content/plans.json'),'utf8'));
+const slugs=new Set(records.map(r=>r.slug));
+if(records.length<203||plans.some(p=>!slugs.has(p.slug)))process.exitCode=1;
+// Verify the actual generated image mapping, not just historical source URLs.
+const map=JSON.parse(fs.readFileSync(path.join(root,'.generated/product-image-map.json'),'utf8'));
+for(const r of records){const web=map[r.slug]?.web;if(!web||!web.startsWith('/')||!fs.existsSync(path.join(root,'public',decodeURIComponent(web).replace(/^\\/+/,'')))){console.error('Missing rendered image',r.slug);process.exitCode=1;}}
+
