@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+// Includes the ten newly mapped CMS product cover images.
 const root='https://seogbtools-astro-test.bilalfadi11221333.workers.dev';
 const tests=['/','/ahrefs-group-buy/','/semrush-group-buy/','/shop/','/blog/','/contact-us/','/favicon.svg', ...['ahrefs-group-buy-cover.png','semrush-group-buy-cover.png','moz-pro-group-buy-cover.png','ubersuggest-group-buy-cover.png','majestic-group-buy-cover.png','kwfinder-group-buy-cover.png','spyfu-group-buy-cover.png','indexification-group-buy-cover.png','mangools-group-buy-cover.png','screaming-frog-seo-spider-cover.png'].map(name=>'/assets/images/site/'+name)];
 const results=[];
