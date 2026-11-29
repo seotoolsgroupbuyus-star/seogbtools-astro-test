@@ -92,6 +92,25 @@ content:
           - { name: title, type: string }
           - { name: intro, type: text }
           - { name: topics, type: string, list: true }
+      - name: reviews
+        label: Customer Reviews
+        type: object
+        fields:
+          - { name: title, type: string }
+          - { name: intro, type: text }
+          - { name: sourceUrl, type: string }
+          - { name: score, type: string }
+          - { name: count, type: number }
+          - { name: asOf, type: string }
+          - name: items
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string }
+              - { name: date, type: string }
+              - { name: rating, type: string }
+              - { name: quote, type: text }
+              - { name: summary, type: text }
       - name: extra
         label: Additional Homepage Sections
         type: object

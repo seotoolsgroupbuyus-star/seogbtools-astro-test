@@ -104,5 +104,43 @@
     "limitsTitle": "Usage Limits & Service Policies",
     "blogTitle": "Latest Blog Articles",
     "ctaTitle": "Your favorite premium tools. One place."
+  },
+  "reviews": {
+    "title": "What our customers say",
+    "intro": "Explore independent feedback from SEOGBTools customers.",
+    "sourceUrl": "https://www.trustpilot.com/review/seogbtools.com",
+    "score": "4.4",
+    "count": 11,
+    "asOf": "2026-11-29",
+    "items": [
+      {
+        "name": "Al fatah online",
+        "date": "2026-05-13",
+        "rating": "5",
+        "quote": "Support are amazing",
+        "summary": "Praised the working tools and support."
+      },
+      {
+        "name": "Azan zafar",
+        "date": "2024-06-03",
+        "rating": "5",
+        "quote": "Amazing and it's good to use these tools.",
+        "summary": ""
+      },
+      {
+        "name": "WaH EeD",
+        "date": "2024-02-07",
+        "rating": "5",
+        "quote": "seogbtools.com is so good.",
+        "summary": ""
+      },
+      {
+        "name": "Elina James",
+        "date": "2023-07-26",
+        "rating": "1",
+        "quote": "",
+        "summary": "Reported a negative experience and advised against purchasing. The business disputed the review."
+      }
+    ]
   }
 }
