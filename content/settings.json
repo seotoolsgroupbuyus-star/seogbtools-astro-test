@@ -15,17 +15,102 @@
       "url": "/"
     },
     {
+      "text": "About",
+      "url": "/about/"
+    },
+    {
+      "text": "Package Combo Tools",
+      "url": "/#build"
+    },
+    {
+      "text": "Single Tools",
+      "url": "/group/"
+    },
+    {
+      "text": "Pricing",
+      "url": "/#build"
+    },
+    {
       "text": "Blog",
       "url": "/blog/"
     },
     {
-      "text": "Shop",
+      "text": "Shop All Tools",
       "url": "/group/"
+    },
+    {
+      "text": "Contact Us",
+      "url": "/contact-us/"
     }
   ],
   "pagesMenuLabel": "Pages",
   "pagesMenuAllLabel": "View All Pages",
-  "footerLinks": [],
+  "footerLinks": [
+    {
+      "text": "Lite Plan",
+      "url": "/lite-plan/"
+    },
+    {
+      "text": "Starter Plan",
+      "url": "/starter-plan/"
+    },
+    {
+      "text": "Writing Plan",
+      "url": "/writing-plan/"
+    },
+    {
+      "text": "Design Plan",
+      "url": "/design-plan/"
+    },
+    {
+      "text": "Ahrefs Combo",
+      "url": "/ahrefs-combo/"
+    },
+    {
+      "text": "Mega Plan",
+      "url": "/mega-plan/"
+    },
+    {
+      "text": "Ahrefs",
+      "url": "/ahrefs-group-buy/"
+    },
+    {
+      "text": "Semrush",
+      "url": "/semrush-group-buy/"
+    },
+    {
+      "text": "All tools",
+      "url": "/group/"
+    },
+    {
+      "text": "Blog",
+      "url": "/blog/"
+    },
+    {
+      "text": "About",
+      "url": "/about/"
+    },
+    {
+      "text": "Contact",
+      "url": "/contact-us/"
+    },
+    {
+      "text": "Privacy",
+      "url": "/privacy-policy/"
+    },
+    {
+      "text": "Refunds",
+      "url": "/refund-returns/"
+    },
+    {
+      "text": "Terms",
+      "url": "/terms-of-service/"
+    },
+    {
+      "text": "Sitemap",
+      "url": "/sitemap.xml"
+    }
+  ],
   "chat": {
     "heading": "Questions? Chat Now",
     "whatsappText": "Chat via WhatsApp",

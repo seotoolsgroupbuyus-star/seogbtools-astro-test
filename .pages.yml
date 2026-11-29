@@ -92,6 +92,23 @@ content:
           - { name: title, type: string }
           - { name: intro, type: text }
           - { name: topics, type: string, list: true }
+      - name: extra
+        label: Additional Homepage Sections
+        type: object
+        fields:
+          - { name: quickTitle, type: string }
+          - { name: categoryTitle, type: string }
+          - { name: aboutTitle, type: string }
+          - { name: aboutText, type: text }
+          - { name: finderTitle, type: string }
+          - { name: compareTitle, type: string }
+          - { name: savingsTitle, type: string }
+          - { name: directTitle, type: string }
+          - { name: audienceTitle, type: string }
+          - { name: paymentTitle, type: string }
+          - { name: limitsTitle, type: string }
+          - { name: blogTitle, type: string }
+          - { name: ctaTitle, type: string }
   - name: settings
     label: Site Settings & SEO
     type: file
