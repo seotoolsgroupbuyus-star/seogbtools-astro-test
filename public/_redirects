@@ -1,5 +1,9 @@
 # WordPress permalink compatibility
 /refund_returns/ /refund-returns/ 301
-/shop/ /group/ 301
+/shop/ /shop-group-buy-seo/ 301
 /home/ / 301
 /home / 301
+
+/group/ /shop-group-buy-seo/ 301
+/group /shop-group-buy-seo/ 301
+/shop /shop-group-buy-seo/ 301

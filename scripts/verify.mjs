@@ -55,11 +55,14 @@ console.log('PRODUCT IMAGE CHECK',JSON.stringify({products:productRecords.length
 
 if(routeExists('/home/'))failures.push('Duplicate /home/ route must not be generated');
 const redirects=fs.readFileSync('public/_redirects','utf8');
+if(routeExists('/group/'))failures.push('Duplicate old shop route');
+if(!redirects.includes('/group/ /shop-group-buy-seo/ 301'))failures.push('Missing legacy shop 301');
+if(!htmlFor('/').includes('class="sgb-auth-signup"'))failures.push('Sign Up button missing');
 if(!/^\/home\/\s+\/\s+301\s*$/m.test(redirects))failures.push('Legacy /home/ URL missing canonical 301 redirect');
 
 // Imported WordPress entities must render as characters in the public shop.
-if(routeExists('/group/')){
- const html=htmlFor('/group/');
+if(routeExists('/shop-group-buy-seo/')){
+ const html=htmlFor('/shop-group-buy-seo/');
  if(html.includes('&#8211;')||html.includes('&#8217;')||html.includes('&amp;amp;'))
    failures.push('Shop cards still display encoded WordPress text entities');
  if(html.includes('Shared &amp;amp; Private'))
@@ -67,7 +70,7 @@ if(routeExists('/group/')){
 }
 
 // Prevent literal JavaScript template expressions from leaking into shop cards.
-const shopRoute='/group/';
+const shopRoute='/shop-group-buy-seo/';
 if(routeExists(shopRoute)){
   const shopHtml=htmlFor(shopRoute);
   if(shopHtml.includes('${esc(ui.product.sale)}'))failures.push('Shop Sale badge contains an unrendered template expression');
@@ -90,7 +93,7 @@ if(!fs.existsSync(robotsPath))failures.push('No robots.txt');
 const sitemap=fs.existsSync(sitemapPath)?fs.readFileSync(sitemapPath,'utf8'):'';
 const robots=fs.existsSync(robotsPath)?fs.readFileSync(robotsPath,'utf8'):'';
 if(!robots.includes('Sitemap: '+domain+'/sitemap.xml'))failures.push('Bad robots sitemap location');
-for (const route of ['/','/group/','/blog/','/ahrefs-group-buy/','/semrush-group-buy/']) {
+for (const route of ['/','/shop-group-buy-seo/','/blog/','/ahrefs-group-buy/','/semrush-group-buy/']) {
   if(!routeExists(route)){failures.push('Missing required route '+route);continue;}
   const html=htmlFor(route);
   const canon=domain+route;
