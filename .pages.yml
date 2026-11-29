@@ -135,6 +135,7 @@ content:
     format: json
     fields:
       - { name: brand, type: string }
+      - { name: logoUrl, label: Site Brand Logo (upload), type: image, options: { media: site_images } }
       - { name: faviconUrl, label: Site Favicon (upload), type: image, options: { media: site_images } }
       - { name: tagline, type: text }
       - { name: footerRights, type: string }

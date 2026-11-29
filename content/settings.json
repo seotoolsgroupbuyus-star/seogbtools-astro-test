@@ -133,7 +133,8 @@
     "/assets/images/tools/surferseo-logo.svg",
     "/assets/images/tools/grammarly-logo.svg"
   ],
-  "faviconUrl": "/favicon.svg",
+  "faviconUrl": "/favicon-brand-v2.svg",
   "loginUrl": "https://pay.seogbtools.com",
-  "paymentBaseUrl": "https://pay.seogbtools.com"
+  "paymentBaseUrl": "https://pay.seogbtools.com",
+  "logoUrl": "/assets/images/site/seogbtools-brand-v2.svg"
 }
