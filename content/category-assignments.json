@@ -206,9 +206,6 @@
     "hashtagforlikes-group-buy": [
       "social-media-tools"
     ],
-    "helium-10-group-buy-amazon-seller-tools": [
-      "amazon-tools"
-    ],
     "helloscribe-ai-group-buy": [
       "ai-content-tools"
     ],
@@ -586,6 +583,9 @@
     ],
     "you-ai-the-leading-ai-group-buy-platform-for-advanced-ai-tools": [
       "ai-tools"
+    ],
+    "helium10-group-buy": [
+      "amazon-tools"
     ]
   }
 }
