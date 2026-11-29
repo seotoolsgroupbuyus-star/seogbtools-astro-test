@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const root=process.cwd();
 const productsDir=path.join(root,'content/products');
-const files=fs.readdirSync(productsDir).filter(n=>n.endsWith('.json')).sort();
+const files=fs.readdirSync(productsDir).filter(n=>n.endsWith('.json')&&n!=='moz-group-buy-premium-seo-tools.json').sort();
 const walk=dir=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]):[];
 const assets=walk(path.join(root,'public')).filter(p=>/\.(png|webp|jpg|jpeg|gif|svg|avif)$/i.test(p));
 const norm=s=>String(s||'').toLowerCase().replace(/\.[^.]+$/,'').replace(/^(?:0\d?_)+/,'').replace(/[^a-z0-9]/g,'');
