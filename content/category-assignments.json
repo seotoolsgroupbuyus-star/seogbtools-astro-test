@@ -348,9 +348,6 @@
     "peppercontent-group-buy": [
       "ai-content-tools"
     ],
-    "peppertype-group-buy": [
-      "ai-content-tools"
-    ],
     "pexda-group-buy": [
       "ecommerce-tools"
     ],
@@ -566,10 +563,6 @@
       "ai-content-tools"
     ],
     "wordhero-group-buy": [
-      "ai-content-tools",
-      "writing-tools"
-    ],
-    "wordhero": [
       "ai-content-tools",
       "writing-tools"
     ],
