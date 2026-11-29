@@ -3,7 +3,8 @@ import path from 'node:path';
 
 const root=process.cwd();
 const productsDir=path.join(root,'content/products');
-const files=fs.readdirSync(productsDir).filter(n=>n.endsWith('.json')&&n!=='moz-group-buy-premium-seo-tools.json').sort();
+const retiredProducts=JSON.parse(fs.readFileSync(path.join(root,'content/product-redirects.json'),'utf8'));
+const files=fs.readdirSync(productsDir).filter(n=>n.endsWith('.json')&&!Object.hasOwn(retiredProducts,n.slice(0,-5))).sort();
 const walk=dir=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]):[];
 const assets=walk(path.join(root,'public')).filter(p=>/\.(png|webp|jpg|jpeg|gif|svg|avif)$/i.test(p));
 const norm=s=>String(s||'').toLowerCase().replace(/\.[^.]+$/,'').replace(/^(?:0\d?_)+/,'').replace(/[^a-z0-9]/g,'');
@@ -48,7 +49,7 @@ console.log('JSON REPORT:',out);
 // Original catalog minimum plus every CMS plan must be present.
 const plans=JSON.parse(fs.readFileSync(path.join(root,'content/plans.json'),'utf8'));
 const slugs=new Set(records.map(r=>r.slug));
-if(records.length<203||plans.some(p=>!slugs.has(p.slug)))process.exitCode=1;
+if(records.length<203-Object.keys(retiredProducts).length||plans.some(p=>!slugs.has(p.slug)))process.exitCode=1;
 // Verify the actual generated image mapping, not just historical source URLs.
 const map=JSON.parse(fs.readFileSync(path.join(root,'.generated/product-image-map.json'),'utf8'));
 for(const r of records){const web=map[r.slug]?.web;if(!web||!web.startsWith('/')||!fs.existsSync(path.join(root,'public',decodeURIComponent(web).slice(1)))){console.error('Missing rendered image',r.slug);process.exitCode=1;}}

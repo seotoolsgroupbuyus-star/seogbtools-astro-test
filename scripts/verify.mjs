@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const base = path.resolve('.generated');
+const retiredProducts=JSON.parse(fs.readFileSync('content/product-redirects.json','utf8'));
 const expected = { products: 203, posts: 4, pages: 14 };
 const failures = [];
 const warnings = [];
@@ -23,7 +24,7 @@ for (const [group, minimum] of Object.entries(expected)) {
   for (const file of files) {
     const item=readJson(path.join(folder,file));
     const slug=item.slug || '';
-    if(group==='products' && slug==='moz-group-buy-premium-seo-tools')continue;
+    if(group==='products' && Object.hasOwn(retiredProducts,slug))continue;
     if (!slug || !file.startsWith(slug+'.')) failures.push(group+'/'+file+': bad slug');
     if (group==='products' && !item.name) failures.push(group+'/'+file+': missing name');
     if (group!=='products' && !item.title) failures.push(group+'/'+file+': missing title');
@@ -56,8 +57,7 @@ console.log('PRODUCT IMAGE CHECK',JSON.stringify({products:productRecords.length
 
 if(routeExists('/home/'))failures.push('Duplicate /home/ route must not be generated');
 const redirects=fs.readFileSync('public/_redirects','utf8');
-if(routeExists('/moz-group-buy-premium-seo-tools/'))failures.push('Duplicate Moz route generated');
-if(!redirects.includes('/moz-group-buy-premium-seo-tools/ /moz-group-buy/ 301'))failures.push('Missing duplicate Moz redirect');
+for(const [old,target] of Object.entries(retiredProducts)){if(routeExists('/'+old+'/'))failures.push('Duplicate route generated: '+old);if(!routeExists('/'+target+'/'))failures.push('Missing redirect destination: '+target);if(!redirects.includes('/'+old+'/ /'+target+'/ 301'))failures.push('Missing permanent redirect: '+old);}
 if(routeExists('/group/'))failures.push('Duplicate old shop route');
 if(!redirects.includes('/group/ /shop-group-buy-seo/ 301'))failures.push('Missing legacy shop 301');
 if(!htmlFor('/').includes('class="sgb-auth-signup"'))failures.push('Sign Up button missing');
@@ -95,6 +95,7 @@ if(!fs.existsSync(sitemapPath))failures.push('No sitemap.xml');
 if(!fs.existsSync(robotsPath))failures.push('No robots.txt');
 const sitemap=fs.existsSync(sitemapPath)?fs.readFileSync(sitemapPath,'utf8'):'';
 const robots=fs.existsSync(robotsPath)?fs.readFileSync(robotsPath,'utf8'):'';
+for(const old of Object.keys(retiredProducts))if(sitemap.includes('<loc>'+domain+'/'+old+'/</loc>'))failures.push('Retired product in sitemap: '+old);
 if(!robots.includes('Sitemap: '+domain+'/sitemap.xml'))failures.push('Bad robots sitemap location');
 for (const route of ['/','/shop-group-buy-seo/','/blog/','/ahrefs-group-buy/','/semrush-group-buy/']) {
   if(!routeExists(route)){failures.push('Missing required route '+route);continue;}
@@ -105,8 +106,8 @@ for (const route of ['/','/shop-group-buy-seo/','/blog/','/ahrefs-group-buy/','/
   if(!sitemap.includes('<loc>'+canon+'</loc>'))failures.push('Sitemap omission: '+route);
 }
 for (const [slug, target] of Object.entries({
-  'lynda-group-buy':'/linkedin-learning-group-buy/',
-  'copy-ai-group-buy-unlock-creative-copywriting-solutions-at-lower-prices':'/copy-ai/',
+
+
 
 })) {
   const html=htmlFor('/'+slug+'/');

@@ -22,9 +22,10 @@ const url=s=>/^(https?:|mailto:|tel:|\/)/i.test(s||'')?s:'#';
 // Keep links to the original WordPress domain on the Astro preview domain.
 const fixInternalLinks=s=>String(s??'').replace(/(href\s*=\s*["'])https?:\/\/(?:www\.)?seogbtools\.com(?=\/)/gi,'$1');
 const asset=(s)=>{if(!s)return '/assets/images/tools/seo-tools.svg';const original=resolveOriginalUrl(s);if(original)return original;if(s.startsWith('/tools/'))return '/assets/images/tools/'+s.slice(7);if(s.startsWith('/essentialsjacket/images/'))return '/assets/images/site/'+s.slice('/essentialsjacket/images/'.length);return s};
+const retiredProducts=read('product-redirects.json');
 const curatedCategoryData=read('category-assignments.json');
 const curatedCategoryProducts=curatedCategoryData.products||{};
-const setting=read('settings.json'),home=read('homepage.json'),products=collection('products').filter(p=>p.slug!=='moz-group-buy-premium-seo-tools'),posts=collection('posts'),pages=collection('pages'),tools=collection('tools').filter(p=>p.slug!=='moz-group-buy-premium-seo-tools'),plans=read('plans.json'),ui=read('ui-labels.json'),faqs=read('faqs.json'),spotlight=read('spotlight.json'),steps=read('steps.json');
+const setting=read('settings.json'),home=read('homepage.json'),products=collection('products').filter(p=>!Object.hasOwn(retiredProducts,p.slug)),posts=collection('posts'),pages=collection('pages'),tools=collection('tools').filter(p=>!Object.hasOwn(retiredProducts,p.slug)),plans=read('plans.json'),ui=read('ui-labels.json'),faqs=read('faqs.json'),spotlight=read('spotlight.json'),steps=read('steps.json');
 // Member payment buttons always open the root payment subdomain.
 
 // Plan records use the same CMS prices and tool lists as homepage pricing.
@@ -35,14 +36,14 @@ function rewriteMemberLinks(html){
  return String(html).replace(/(\bhref\s*=\s*["'])(https?:\/\/(?:www\.)?(?:seogroupsbuy\.com|pay\.seogbtools\.com)\/users\/(?:login|signup|cart\/)[^"']*)(["'])/gi,(_whole,a,_target,z)=>a+paymentBase+z);
 }
 function rewriteOriginalHtmlImages(html){return String(html).replace(/(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/wp-content\/(?:uploads|themes)\/[^\s\"'<>)]*/gi,old=>resolveOriginalUrl(old)||old)}
-function rewriteMozLinks(html){return String(html).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/moz-group-buy-premium-seo-tools\/?(?=[?#"'])/gi,'$1/moz-group-buy/')}
+function rewriteMozLinks(html){return String(html).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/([^\s/?#"']+)\/?(?=[?#"'])/gi,(whole,prefix,slug)=>Object.hasOwn(retiredProducts,slug)?prefix+'/'+retiredProducts[slug]+'/':whole)}
 function write(route,body){let dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),rewriteMozLinks(rewriteOriginalHtmlImages(rewriteMemberLinks(body))).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/group\/?(?=[?#"'])/gi,'$1/shop-group-buy-seo/'))}
 fs.rmSync(out,{recursive:true,force:true});// Astro copies public/ into dist during build.
 const productImageMap=prepareProductImages(products);
 const productImage=p=>productImageMap[p.slug]?.web||'/assets/images/tools/seo-tools.svg';
 fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'product-image-map.json'),JSON.stringify(productImageMap,null,2)+'\n');
-const link=(slug)=>`/${encodeURIComponent(slug)}/`;
+const link=(slug)=>`/${encodeURIComponent(retiredProducts[slug]||slug)}/`;
 const icons=[`<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>`,`<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>`,`<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h3"/>`,`<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,`<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>`,`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 1 3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`];
 const svg=(d)=>`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const waIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
