@@ -95,3 +95,16 @@
   object-fit: cover;
   object-position: center;
 }
+
+/* Global header: logo, navigation and social controls occupy separate layout columns. */
+.sgb-site-header{position:relative!important;inset:auto!important;pointer-events:auto!important;background:#191919;z-index:50;overflow:visible!important}
+.sgb-site-header__wrap{width:min(100% - 32px,1440px)!important;margin:0 auto!important;padding:12px 0!important;overflow:visible!important}
+.sgb-site-header__pill{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;justify-content:normal!important;height:auto!important;min-height:64px;padding:12px 20px!important;background:#232323!important;border:1px solid #414141!important;border-radius:12px!important;box-shadow:none!important}
+.sgb-site-header__pill::before{display:none!important}
+.sgb-brand-center{grid-column:1;grid-row:1;position:static!important;white-space:nowrap;color:white!important;font-size:clamp(18px,2vw,25px)!important;text-transform:none!important}
+.sgb-nav-left{grid-column:2;grid-row:1;position:static!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px 20px!important;min-width:0;align-items:center}
+.sgb-nav-left>a,.sgb-nav-pages__trigger{white-space:nowrap;color:#f1f1f1!important}.sgb-nav-left>a:hover,.sgb-brand-center:hover{color:#c5fa72!important}
+.sgb-nav-right{grid-column:3;grid-row:1;position:static!important;display:flex!important;gap:10px!important}
+.sgb-mobile-toggle{display:none!important}.sgb-main{padding-top:0!important}
+@media(max-width:1000px){.sgb-site-header__pill{grid-template-columns:1fr auto auto;gap:12px;padding:12px 16px!important}.sgb-nav-left{display:none!important}.sgb-nav-right{grid-column:2}.sgb-mobile-toggle{display:flex!important;grid-column:3;grid-row:1;position:static!important;align-items:center;justify-content:center;color:white!important}.sgb-mobile-menu:not([hidden]){display:flex!important;flex-direction:column;gap:12px;padding:16px;background:#232323;border-radius:8px}.sgb-mobile-menu a{color:white!important}}
+@media(max-width:420px){.sgb-site-header__wrap{width:calc(100% - 20px)!important}.sgb-site-header__pill{gap:8px;padding:10px!important}.sgb-nav-right{gap:5px!important}.sgb-brand-center{font-size:18px!important}}
