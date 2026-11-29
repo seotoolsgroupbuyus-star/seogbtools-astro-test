@@ -24,7 +24,7 @@ const fixInternalLinks=s=>String(s??'').replace(/(href\s*=\s*["'])https?:\/\/(?:
 const asset=(s)=>{if(!s)return '/assets/images/tools/seo-tools.svg';const original=resolveOriginalUrl(s);if(original)return original;if(s.startsWith('/tools/'))return '/assets/images/tools/'+s.slice(7);if(s.startsWith('/essentialsjacket/images/'))return '/assets/images/site/'+s.slice('/essentialsjacket/images/'.length);return s};
 const curatedCategoryData=read('category-assignments.json');
 const curatedCategoryProducts=curatedCategoryData.products||{};
-const setting=read('settings.json'),home=read('homepage.json'),products=collection('products'),posts=collection('posts'),pages=collection('pages'),tools=collection('tools'),plans=read('plans.json'),ui=read('ui-labels.json'),faqs=read('faqs.json'),spotlight=read('spotlight.json'),steps=read('steps.json');
+const setting=read('settings.json'),home=read('homepage.json'),products=collection('products').filter(p=>p.slug!=='moz-group-buy-premium-seo-tools'),posts=collection('posts'),pages=collection('pages'),tools=collection('tools').filter(p=>p.slug!=='moz-group-buy-premium-seo-tools'),plans=read('plans.json'),ui=read('ui-labels.json'),faqs=read('faqs.json'),spotlight=read('spotlight.json'),steps=read('steps.json');
 // Member payment buttons always open the root payment subdomain.
 
 // Plan records use the same CMS prices and tool lists as homepage pricing.
@@ -35,7 +35,8 @@ function rewriteMemberLinks(html){
  return String(html).replace(/(\bhref\s*=\s*["'])(https?:\/\/(?:www\.)?(?:seogroupsbuy\.com|pay\.seogbtools\.com)\/users\/(?:login|signup|cart\/)[^"']*)(["'])/gi,(_whole,a,_target,z)=>a+paymentBase+z);
 }
 function rewriteOriginalHtmlImages(html){return String(html).replace(/(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/wp-content\/(?:uploads|themes)\/[^\s\"'<>)]*/gi,old=>resolveOriginalUrl(old)||old)}
-function write(route,body){let dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),rewriteOriginalHtmlImages(rewriteMemberLinks(body)).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/group\/?(?=[?#"'])/gi,'$1/shop-group-buy-seo/'))}
+function rewriteMozLinks(html){return String(html).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/moz-group-buy-premium-seo-tools\/?(?=[?#"'])/gi,'$1/moz-group-buy/')}
+function write(route,body){let dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),rewriteMozLinks(rewriteOriginalHtmlImages(rewriteMemberLinks(body))).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/group\/?(?=[?#"'])/gi,'$1/shop-group-buy-seo/'))}
 fs.rmSync(out,{recursive:true,force:true});// Astro copies public/ into dist during build.
 const productImageMap=prepareProductImages(products);
 const productImage=p=>productImageMap[p.slug]?.web||'/assets/images/tools/seo-tools.svg';

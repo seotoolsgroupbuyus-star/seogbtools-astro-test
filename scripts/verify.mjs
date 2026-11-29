@@ -23,6 +23,7 @@ for (const [group, minimum] of Object.entries(expected)) {
   for (const file of files) {
     const item=readJson(path.join(folder,file));
     const slug=item.slug || '';
+    if(group==='products' && slug==='moz-group-buy-premium-seo-tools')continue;
     if (!slug || !file.startsWith(slug+'.')) failures.push(group+'/'+file+': bad slug');
     if (group==='products' && !item.name) failures.push(group+'/'+file+': missing name');
     if (group!=='products' && !item.title) failures.push(group+'/'+file+': missing title');
@@ -55,6 +56,8 @@ console.log('PRODUCT IMAGE CHECK',JSON.stringify({products:productRecords.length
 
 if(routeExists('/home/'))failures.push('Duplicate /home/ route must not be generated');
 const redirects=fs.readFileSync('public/_redirects','utf8');
+if(routeExists('/moz-group-buy-premium-seo-tools/'))failures.push('Duplicate Moz route generated');
+if(!redirects.includes('/moz-group-buy-premium-seo-tools/ /moz-group-buy/ 301'))failures.push('Missing duplicate Moz redirect');
 if(routeExists('/group/'))failures.push('Duplicate old shop route');
 if(!redirects.includes('/group/ /shop-group-buy-seo/ 301'))failures.push('Missing legacy shop 301');
 if(!htmlFor('/').includes('class="sgb-auth-signup"'))failures.push('Sign Up button missing');
@@ -104,7 +107,7 @@ for (const route of ['/','/shop-group-buy-seo/','/blog/','/ahrefs-group-buy/','/
 for (const [slug, target] of Object.entries({
   'lynda-group-buy':'/linkedin-learning-group-buy/',
   'copy-ai-group-buy-unlock-creative-copywriting-solutions-at-lower-prices':'/copy-ai/',
-  'moz-group-buy-premium-seo-tools':'/moz-group-buy/'
+
 })) {
   const html=htmlFor('/'+slug+'/');
   if (!html.includes('rel="canonical" href="'+domain+target+'"')) failures.push('Yoast canonical override mismatch: '+slug);
