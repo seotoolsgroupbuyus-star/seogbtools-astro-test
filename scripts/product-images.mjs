@@ -95,6 +95,7 @@ const verifiedAliases={
  'keywords-everywhere-group-buy':'/assets/images/site/keywords_everywhere_seo_tool_dashboard.png',
  'lsigraph-group-buy-cheap-price-starting-from-4-95-month':'/assets/images/site/lsigraph_seo_content_planner.png',
  'keyword-eye-group-buy':'/assets/images/site/keyword_eye_research_intent_dashboard.png',
+ 'rank-key-top-seo-group-buy':'/assets/images/site/rank_key_top_seo_dashboard.png',
  'seobility-group-buy':'/assets/images/site/seobility_site_audit_dashboard_cover.png',
  'seoptimer-group-buy-affordable-seo-tools-for-your-business':'/assets/images/site/seoptimer_seo_audit_dashboard_cover.png',
  'surfer-seo-group-buy':'/assets/images/site/surfer_seo_content_optimization_showcase.png',
