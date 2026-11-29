@@ -2,7 +2,7 @@
   {
     "name": "Lite Plan",
     "price": "$10",
-    "description": "Essential tools",
+    "description": "A compact package for everyday SEO research, writing and creative tasks. Review listed tools such as Semrush, Moz Pro, Grammarly and Canva before choosing access.",
     "popular": false,
     "tools": [
       "Semrush",
@@ -34,13 +34,35 @@
     "buyUrl": "https://pay.seogbtools.com",
     "slug": "lite-plan",
     "catalogReviewRequired": true,
-    "referenceSource": "https://seordp.net/"
+    "referenceSource": "https://seordp.net/",
+    "image": "/assets/images/site/plan-lite-plan-v1.svg",
+    "audience": "Freelancers and everyday marketers",
+    "accent": "#c5fa72",
+    "features": [
+      "Monthly package pricing",
+      "Searchable tool catalog",
+      "Access details available from support"
+    ],
+    "faq": [
+      {
+        "question": "How much does Lite Plan cost?",
+        "answer": "$10 per month."
+      },
+      {
+        "question": "Are all listed tools confirmed?",
+        "answer": "The catalog is proposed. Confirm individual tools, access methods and limits with support before paying."
+      },
+      {
+        "question": "How do I activate my plan?",
+        "answer": "Confirm your package, continue to the member portal and follow its checkout and activation instructions."
+      }
+    ]
   },
   {
     "slug": "starter-plan",
     "name": "Starter Plan",
     "price": "$15",
-    "description": "SEO, content, design and e-commerce workflows",
+    "description": "A broader package for SEO research, content production, design and e-commerce workflows. Compare the listed tools in one monthly plan.",
     "popular": false,
     "tools": [
       "Semrush Guru",
@@ -131,13 +153,35 @@
     ],
     "buyUrl": "https://pay.seogbtools.com",
     "catalogReviewRequired": true,
-    "referenceSource": "https://seordp.net/"
+    "referenceSource": "https://seordp.net/",
+    "image": "/assets/images/site/plan-starter-plan-v1.svg",
+    "audience": "SEO professionals and small businesses",
+    "accent": "#71d9ff",
+    "features": [
+      "Monthly package pricing",
+      "Searchable tool catalog",
+      "Access details available from support"
+    ],
+    "faq": [
+      {
+        "question": "How much does Starter Plan cost?",
+        "answer": "$15 per month."
+      },
+      {
+        "question": "Are all listed tools confirmed?",
+        "answer": "The catalog is proposed. Confirm individual tools, access methods and limits with support before paying."
+      },
+      {
+        "question": "How do I activate my plan?",
+        "answer": "Confirm your package, continue to the member portal and follow its checkout and activation instructions."
+      }
+    ]
   },
   {
     "slug": "writing-plan",
     "name": "Writing Plan",
     "price": "$15",
-    "description": "AI writing, editing and research workflows",
+    "description": "A writing-focused package for drafting, editing, research and AI-assisted content. Review listed tools including ChatGPT, Grammarly, Jasper AI and QuillBot.",
     "popular": false,
     "tools": [
       "ChatGPT",
@@ -167,13 +211,35 @@
     ],
     "buyUrl": "https://pay.seogbtools.com",
     "catalogReviewRequired": true,
-    "referenceSource": "https://seordp.net/"
+    "referenceSource": "https://seordp.net/",
+    "image": "/assets/images/site/plan-writing-plan-v1.svg",
+    "audience": "Content writers and editors",
+    "accent": "#c3a1ff",
+    "features": [
+      "Monthly package pricing",
+      "Searchable tool catalog",
+      "Access details available from support"
+    ],
+    "faq": [
+      {
+        "question": "How much does Writing Plan cost?",
+        "answer": "$15 per month."
+      },
+      {
+        "question": "Are all listed tools confirmed?",
+        "answer": "The catalog is proposed. Confirm individual tools, access methods and limits with support before paying."
+      },
+      {
+        "question": "How do I activate my plan?",
+        "answer": "Confirm your package, continue to the member portal and follow its checkout and activation instructions."
+      }
+    ]
   },
   {
     "slug": "design-plan",
     "name": "Design Plan",
     "price": "$10",
-    "description": "Graphics, stock media and video workflows",
+    "description": "A creative package for graphic design, stock media and video workflows. Explore listed tools such as Canva, Freepik, Envato Elements and Storyblocks.",
     "popular": false,
     "tools": [
       "Canva",
@@ -212,12 +278,34 @@
     ],
     "buyUrl": "https://pay.seogbtools.com",
     "catalogReviewRequired": true,
-    "referenceSource": "https://seordp.net/"
+    "referenceSource": "https://seordp.net/",
+    "image": "/assets/images/site/plan-design-plan-v1.svg",
+    "audience": "Designers and video creators",
+    "accent": "#ffb775",
+    "features": [
+      "Monthly package pricing",
+      "Searchable tool catalog",
+      "Access details available from support"
+    ],
+    "faq": [
+      {
+        "question": "How much does Design Plan cost?",
+        "answer": "$10 per month."
+      },
+      {
+        "question": "Are all listed tools confirmed?",
+        "answer": "The catalog is proposed. Confirm individual tools, access methods and limits with support before paying."
+      },
+      {
+        "question": "How do I activate my plan?",
+        "answer": "Confirm your package, continue to the member portal and follow its checkout and activation instructions."
+      }
+    ]
   },
   {
     "name": "Ahrefs Combo",
     "price": "$25",
-    "description": "Best value package",
+    "description": "An SEO-focused combination for keyword research, backlink analysis and competitive research, with Ahrefs and other listed marketing tools.",
     "popular": true,
     "tools": [
       "Ahrefs",
@@ -300,12 +388,34 @@
     "buyUrl": "https://pay.seogbtools.com",
     "slug": "ahrefs-combo",
     "catalogReviewRequired": true,
-    "referenceSource": "https://seordp.net/"
+    "referenceSource": "https://seordp.net/",
+    "image": "/assets/images/site/plan-ahrefs-combo-v1.svg",
+    "audience": "SEO specialists and agencies",
+    "accent": "#ff985c",
+    "features": [
+      "Monthly package pricing",
+      "Searchable tool catalog",
+      "Access details available from support"
+    ],
+    "faq": [
+      {
+        "question": "How much does Ahrefs Combo cost?",
+        "answer": "$25 per month."
+      },
+      {
+        "question": "Are all listed tools confirmed?",
+        "answer": "The catalog is proposed. Confirm individual tools, access methods and limits with support before paying."
+      },
+      {
+        "question": "How do I activate my plan?",
+        "answer": "Confirm your package, continue to the member portal and follow its checkout and activation instructions."
+      }
+    ]
   },
   {
     "name": "Mega Plan",
     "price": "$50",
-    "description": "Everything you need",
+    "description": "A broad multi-category package for SEO, writing, design and marketing workflows. Compare the complete listed catalog before purchasing.",
     "popular": false,
     "tools": [
       "Ahrefs",
@@ -439,6 +549,28 @@
     "buyUrl": "https://pay.seogbtools.com",
     "slug": "mega-plan",
     "catalogReviewRequired": true,
-    "referenceSource": "https://seordp.net/"
+    "referenceSource": "https://seordp.net/",
+    "image": "/assets/images/site/plan-mega-plan-v1.svg",
+    "audience": "Multi-disciplinary marketing teams",
+    "accent": "#e7cf71",
+    "features": [
+      "Monthly package pricing",
+      "Searchable tool catalog",
+      "Access details available from support"
+    ],
+    "faq": [
+      {
+        "question": "How much does Mega Plan cost?",
+        "answer": "$50 per month."
+      },
+      {
+        "question": "Are all listed tools confirmed?",
+        "answer": "The catalog is proposed. Confirm individual tools, access methods and limits with support before paying."
+      },
+      {
+        "question": "How do I activate my plan?",
+        "answer": "Confirm your package, continue to the member portal and follow its checkout and activation instructions."
+      }
+    ]
   }
 ]
