@@ -1,0 +1,44 @@
+name: Deploy SEOGBTools Astro to Cloudflare Workers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'public/**'
+      - 'src/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'astro.config.mjs'
+      - 'wrangler.toml'
+      - '.github/workflows/deploy-workers.yml'
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build static site and extract uploaded images
+        run: npm run build
+      - name: Deploy static assets to the existing test Worker
+        run: npx --yes wrangler@4.102.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify all ten uploaded image URLs are live
+        run: |
+          set -e
+          base="https://seogbtools-astro-test.bilalfadi11221333.workers.dev"
+          for file in ahrefs-group-buy-cover.png semrush-group-buy-cover.png moz-pro-group-buy-cover.png ubersuggest-group-buy-cover.png majestic-group-buy-cover.png kwfinder-group-buy-cover.png spyfu-group-buy-cover.png indexification-group-buy-cover.png mangools-group-buy-cover.png screaming-frog-seo-spider-cover.png; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "$base/assets/images/site/$file")
+            echo "$file $code"
+            test "$code" = "200"
+          done
