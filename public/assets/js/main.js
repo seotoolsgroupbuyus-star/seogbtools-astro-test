@@ -148,11 +148,12 @@
 
   // Shop search + numbered pagination (20/page) — parity with ProductsClient.tsx
   var search = document.getElementById('sgb-shop-search');
-  var shopCards = Array.prototype.slice.call(document.querySelectorAll('[data-sgb-product]'));
+  var shopCards = Array.prototype.slice.call(document.querySelectorAll('#sgb-products [data-sgb-product]'));
   var meta = document.getElementById('sgb-shop-meta');
   var pager = document.getElementById('sgb-shop-pager');
   var PER = 20;
   var shopPage = 1;
+  var shopCategory = '';
 
   function shopPageButtons(totalPages, current) {
     var pages = [];
@@ -173,7 +174,8 @@
     var q = (filter || '').trim().toLowerCase();
     var matched = shopCards.filter(function (card) {
       var name = (card.getAttribute('data-name') || '').toLowerCase();
-      return !q || name.indexOf(q) !== -1;
+      var categories = (card.getAttribute('data-categories') || '').split(' ');
+      return (!q || name.indexOf(q) !== -1) && (!shopCategory || shopCategory.split(' ').some(function(c){return categories.indexOf(c)!==-1;}));
     });
     var totalPages = Math.max(1, Math.ceil(matched.length / PER));
     shopPage = Math.min(Math.max(1, page || 1), totalPages);
@@ -238,6 +240,8 @@
   }
 
   if (shopCards.length) {
+    var categoryButtons = Array.prototype.slice.call(document.querySelectorAll('[data-shop-category]'));
+    categoryButtons.forEach(function(btn){btn.addEventListener('click',function(){shopCategory=btn.getAttribute('data-shop-category')||'';categoryButtons.forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});renderShop(search?search.value:'',1);});});
     renderShop(search ? search.value : '', 1);
     if (search) {
       search.addEventListener('input', function () {
