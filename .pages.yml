@@ -243,6 +243,9 @@ content:
       - { name: popular, type: boolean }
       - { name: tools, type: string, list: true }
       - { name: buyUrl, type: string }
+      - { name: slug, type: string, required: true }
+      - { name: catalogReviewRequired, type: boolean }
+      - { name: referenceSource, type: string }
   - name: faqs
     label: FAQs
     type: file
