@@ -37,7 +37,7 @@ function rewriteMemberLinks(html){
 }
 function rewriteOriginalHtmlImages(html){return String(html).replace(/(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/wp-content\/(?:uploads|themes)\/[^\s\"'<>)]*/gi,old=>resolveOriginalUrl(old)||old)}
 function rewriteMozLinks(html){return String(html).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/([^\s/?#"']+)\/?(?=[?#"'])/gi,(whole,prefix,slug)=>Object.hasOwn(retiredProducts,slug)?prefix+'/'+retiredProducts[slug]+'/':whole)}
-function write(route,body){let dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});const normalized=rewriteMozLinks(rewriteOriginalHtmlImages(rewriteMemberLinks(body))).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/(?:group|shop)\/?(?=[?#"'])/gi,'$1/shop-group-buy-seo/');fs.writeFileSync(path.join(dir,'index.html'),normalized)}
+function write(route,body){let dir=path.join(out,route);fs.mkdirSync(dir,{recursive:true});const normalized=rewriteCategoryLinks(rewriteMozLinks(rewriteOriginalHtmlImages(rewriteMemberLinks(body)))).replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/(?:group|shop)\/?(?=[?#"'])/gi,'$1/shop-group-buy-seo/');fs.writeFileSync(path.join(dir,'index.html'),normalized)}
 fs.rmSync(out,{recursive:true,force:true});// Astro copies public/ into dist during build.
 const productImageMap=prepareProductImages(products);
 const productImage=p=>productImageMap[p.slug]?.web||'/assets/images/tools/seo-tools.svg';
@@ -112,6 +112,20 @@ function assignedCategorySlugs(p){
  const original=(Array.isArray(p.categories)&&p.categories.length?p.categories:[p.category]).filter(x=>x&&String(x).toLowerCase()!=='uncategorized').map(normalizedCategorySlug);
  return [...new Set([...original,...(curatedCategoryProducts[p.slug]||[])])];
 }
+// Consolidate only aliases whose products are already covered by the destination.
+const categoryAliasCandidates={"ai-technology":"ai-tools","ai-writer":"ai-content-tools","backlink-analysis-tools":"backlink-tools","designing-tools":"design-tools","graphic-designing-tools":"design-tools","e-commerce-tools":"ecommerce-tools","ecom-tools":"ecommerce-tools","learning-tools":"online-courses-tools","seo-optimization-tool":"seo-tools","social-media":"social-media-tools","videos-tools":"video-editing"};
+const categoryAliases=Object.fromEntries(Object.entries(categoryAliasCandidates).filter(([old,target])=>{
+ const destination=products.filter(p=>assignedCategorySlugs(p).includes(target));
+ return destination.length>0 && products.filter(p=>assignedCategorySlugs(p).includes(old)).every(p=>destination.includes(p));
+}));
+const categoryRedirectFile=path.join(root,'public','_redirects');
+const categoryRedirectStart='# BEGIN GENERATED CATEGORY REDIRECTS';
+const categoryRedirectEnd='# END GENERATED CATEGORY REDIRECTS';
+const priorRedirects=fs.readFileSync(categoryRedirectFile,'utf8').split(categoryRedirectStart)[0].trimEnd();
+const categoryRedirectLines=Object.entries(categoryAliases).flatMap(([old,target])=>['/product-category/'+old+'/ /product-category/'+target+'/ 301','/product-category/'+old+' /product-category/'+target+'/ 301']);
+fs.writeFileSync(categoryRedirectFile,priorRedirects+'\n\n'+categoryRedirectStart+'\n'+categoryRedirectLines.join('\n')+'\n'+categoryRedirectEnd+'\n');
+function rewriteCategoryLinks(html){return html.replace(/(\bhref\s*=\s*["'])(?:https?:\/\/(?:www\.)?seogbtools\.com)?\/product-category\/([a-z0-9-]+)\/?(?=[?#"'])/gi,(whole,prefix,slug)=>Object.hasOwn(categoryAliases,slug)?prefix+'/product-category/'+categoryAliases[slug]+'/':whole);}
+console.log('CATEGORY REDIRECT AUDIT',JSON.stringify({redirects:categoryAliases,retained:Object.keys(categoryAliasCandidates).filter(s=>!Object.hasOwn(categoryAliases,s))}));
 const displayCategory=p=>assignedCategorySlugs(p)[0]?.split('-').map(x=>x[0]?.toUpperCase()+x.slice(1)).join(' ')||p.category||'Uncategorized';
 const relatedProductPriority={
  'ahrefs-group-buy':['semrush-group-buy','moz-group-buy','majestic-group-buy','screaming-frog-group-buy','spyfu-group-buy','ubersuggest-group-buy','se-ranking-group-buy','mangools-group-buy'],
@@ -1819,6 +1833,7 @@ const categoryEditorial={
 };
 const populatedCategorySlugs=[];
 for(const slug of categorySlugs){
+ if(Object.hasOwn(categoryAliases,slug))continue;
  const name=categoryMap.get(slug)||titleFromSlug(slug);
  const matched=products.filter(p=>assignedCategorySlugs(p).includes(slug));
  if(matched.length)populatedCategorySlugs.push(slug);
