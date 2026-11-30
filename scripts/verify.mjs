@@ -177,13 +177,13 @@ const titleCounts=new Map(),descriptionCounts=new Map();
 for(const file of allGeneratedHtml){
  const html=fs.readFileSync(file,'utf8');
  const rel=path.relative(base,file);
- const h1Count=(html.match(/<h1\\b/gi)||[]).length;
+ const h1Count=(html.match(/<h1\b/gi)||[]).length;
  if(h1Count!==1)failures.push('Expected exactly one primary H1, found '+h1Count+': '+rel);
- const title=html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim();
- const description=html.match(/<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i)?.[1]?.trim();
+ const title=html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
+ const description=html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]?.trim();
  if(title)titleCounts.set(title,(titleCounts.get(title)||0)+1);
  if(description)descriptionCounts.set(description,(descriptionCounts.get(description)||0)+1);
- for(const match of html.matchAll(/\\bhref=["']([^"'<>]+)["']/gi)){
+ for(const match of html.matchAll(/\bhref=["']([^"'<>]+)["']/gi)){
   const href=match[1].replace(/&amp;/g,'&').trim();
   if(!href||href.startsWith('#')||/^(?:mailto:|tel:|javascript:|data:)/i.test(href))continue;
   let parsed;
@@ -192,12 +192,12 @@ for(const file of allGeneratedHtml){
   let pathname;
   try{pathname=decodeURIComponent(parsed.pathname);}catch{pathname=parsed.pathname;}
   if(pathname==='/')pathname='/';
-  if(pathname.startsWith('/assets/')||/\\.(?:css|js|png|jpe?g|webp|gif|svg|ico|pdf|xml|txt|woff2?)$/i.test(pathname)){
-   const assetPath=path.join('public',pathname.replace(/^\\//,''));
-   const generatedPath=path.join(base,pathname.replace(/^\\//,''));
+  if(pathname.startsWith('/assets/')||/\.(?:css|js|png|jpe?g|webp|gif|svg|ico|pdf|xml|txt|woff2?)$/i.test(pathname)){
+   const assetPath=path.join('public',pathname.replace(/^\//,''));
+   const generatedPath=path.join(base,pathname.replace(/^\//,''));
    if(!fs.existsSync(assetPath)&&!fs.existsSync(generatedPath))internalLinkIssues.push({from:rel,href,issue:'missing local asset'});
   }else{
-   const routeFile=path.join(base,pathname.replace(/^\\//,'').replace(/\\/$/,''),'index.html');
+   const routeFile=path.join(base,pathname.replace(/^\//,'').replace(/\/$/,''),'index.html');
    if(!fs.existsSync(routeFile))internalLinkIssues.push({from:rel,href,issue:'missing local route'});
   }
  }
