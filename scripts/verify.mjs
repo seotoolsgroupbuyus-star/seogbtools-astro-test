@@ -170,6 +170,49 @@ function collectHtml(directory){
  }
 }
 collectHtml(base);
+// Internal architecture and rendered heading health: every public route should
+// have one primary H1, canonical internal links, and resolvable local targets.
+const internalLinkIssues=[];
+const titleCounts=new Map(),descriptionCounts=new Map();
+for(const file of allGeneratedHtml){
+ const html=fs.readFileSync(file,'utf8');
+ const rel=path.relative(base,file);
+ const h1Count=(html.match(/<h1\\b/gi)||[]).length;
+ if(h1Count!==1)failures.push('Expected exactly one primary H1, found '+h1Count+': '+rel);
+ const title=html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim();
+ const description=html.match(/<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i)?.[1]?.trim();
+ if(title)titleCounts.set(title,(titleCounts.get(title)||0)+1);
+ if(description)descriptionCounts.set(description,(descriptionCounts.get(description)||0)+1);
+ for(const match of html.matchAll(/\\bhref=["']([^"'<>]+)["']/gi)){
+  const href=match[1].replace(/&amp;/g,'&').trim();
+  if(!href||href.startsWith('#')||/^(?:mailto:|tel:|javascript:|data:)/i.test(href))continue;
+  let parsed;
+  try{parsed=new URL(href,domain+'/');}catch{continue;}
+  if(parsed.origin!==domain)continue;
+  let pathname;
+  try{pathname=decodeURIComponent(parsed.pathname);}catch{pathname=parsed.pathname;}
+  if(pathname==='/')pathname='/';
+  if(pathname.startsWith('/assets/')||/\\.(?:css|js|png|jpe?g|webp|gif|svg|ico|pdf|xml|txt|woff2?)$/i.test(pathname)){
+   const assetPath=path.join('public',pathname.replace(/^\\//,''));
+   const generatedPath=path.join(base,pathname.replace(/^\\//,''));
+   if(!fs.existsSync(assetPath)&&!fs.existsSync(generatedPath))internalLinkIssues.push({from:rel,href,issue:'missing local asset'});
+  }else{
+   const routeFile=path.join(base,pathname.replace(/^\\//,'').replace(/\\/$/,''),'index.html');
+   if(!fs.existsSync(routeFile))internalLinkIssues.push({from:rel,href,issue:'missing local route'});
+  }
+ }
+}
+for(const [title,count] of titleCounts)if(count>1)warnings.push('Duplicate rendered title ('+count+'): '+title);
+for(const [description,count] of descriptionCounts)if(count>1)warnings.push('Duplicate rendered meta description ('+count+'): '+description);
+if(internalLinkIssues.length)failures.push('Broken internal links/assets: '+JSON.stringify(internalLinkIssues.slice(0,20)));
+const legacyInternalTargets=['/shop/','/group/',...Object.keys(retiredProducts).map(slug=>'/'+slug+'/')];
+for(const file of allGeneratedHtml){
+ const html=fs.readFileSync(file,'utf8');
+ for(const target of legacyInternalTargets){
+  if(html.includes('href="'+target+'"'))failures.push('Internal link still points to redirected URL '+target+' in '+path.relative(base,file));
+ }
+}
+console.log('INTERNAL_LINK_AUDIT',JSON.stringify({htmlPages:allGeneratedHtml.length,brokenLinks:internalLinkIssues.length,duplicateTitles:[...titleCounts].filter(([,n])=>n>1).length,duplicateDescriptions:[...descriptionCounts].filter(([,n])=>n>1).length}));
 let totalImageTags=0,originalImageTags=0,unresolvedOldMedia=0;
 const missingImages=[],oldMediaSamples=[];
 for(const file of allGeneratedHtml){
