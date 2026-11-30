@@ -171,6 +171,18 @@ function collectHtml(directory){
  }
 }
 collectHtml(base);
+const llmsFile=path.join('public','llms.txt');
+if(!fs.existsSync(llmsFile)||!fs.readFileSync(llmsFile,'utf8').includes(domain+'/shop-group-buy-seo/'))failures.push('Missing or incomplete llms.txt');
+for(const file of allGeneratedHtml){
+ const html=fs.readFileSync(file,'utf8');
+ const og=html.match(/<meta property="og:image" content="([^"]+)"/i)?.[1];
+ if(!og){failures.push('Missing OG image: '+path.relative(base,file));continue;}
+ try{
+  const u=new URL(og);
+  if(u.origin!==domain||!fs.existsSync(path.join('public',decodeURIComponent(u.pathname).slice(1))))failures.push('Missing local OG image: '+path.relative(base,file));
+ }catch{failures.push('Invalid OG image URL: '+path.relative(base,file));}
+}
+
 // Internal architecture and rendered heading health: every public route should
 // have one primary H1, canonical internal links, and resolvable local targets.
 const internalLinkIssues=[];
