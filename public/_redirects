@@ -87,3 +87,7 @@
 /vidnami-group-buy /pictory-group-buy/ 301
 /play-ht-group-buy/ /elevenlabs-group-buy/ 301
 /play-ht-group-buy /elevenlabs-group-buy/ 301
+
+# Generic catalog duplicate
+/tools-group-buy/ /shop-group-buy-seo/ 301
+/tools-group-buy /shop-group-buy-seo/ 301
