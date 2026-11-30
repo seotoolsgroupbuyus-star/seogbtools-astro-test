@@ -181,6 +181,155 @@ const categoryMap=new Map();
 for(const p of products){const cats=Array.isArray(p.categories)&&p.categories.length?p.categories:[p.category||'Uncategorized'];for(const name of cats){const slug=slugifyCategory(name);if(slug&&!categoryMap.has(slug))categoryMap.set(slug,String(name));}}
 const categorySlugs=['adspy-tools','ai-content-tools','ai-technology','ai-tools','ai-video-maker','ai-writer','amazon-tools','animations-tools','anime-tools','backlink-analysis-tools','backlink-tools','crm-tools','design-tools','designing-tools','e-commerce-tools','ebay-tools','ecom-tools','ecommerce-tools','education','entertainment','etsy-tools','graphic-designing-tools','graphic-stock-tools','keyword-tools','learning-tools','marketing-tools','media','niches','online-courses-tools','productivity','seo-optimization-tool','seo-tools','social-media-tools','social-media','sound','streaming','video-editing','videos-tools','writing-tools','youtube-tools'];
 const titleFromSlug=s=>s.split('-').map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' ');
+const categoryEditorial={
+  "seo-tools": {
+    "title": "Group Buy SEO Tools for Website Research | SEOGBTools",
+    "desc": "Compare group buy SEO tools for keyword research, backlink analysis, rank tracking and website audits. Review software prices and access at SEOGBTools.",
+    "h1": "Group Buy SEO Tools for Website Research",
+    "intro": "SEO tools help you discover search queries, examine competing websites and diagnose technical problems. Compare shared access options for your next website project rather than buying software solely for its brand name.",
+    "sections": [
+      [
+        "Which SEO tools do you need?",
+        "For a new website, start with keyword discovery and search intent. For an established site, examine pages losing impressions in Search Console and use competitor research to investigate missing topics. For a migration, prioritize crawling and redirect checks."
+      ],
+      [
+        "Compare SEO software by task",
+        "Ahrefs and Majestic are known for backlink research. Semrush covers organic and paid search research. Screaming Frog is a website crawler. These tools serve different purposes, and access to individual reports depends on the listing."
+      ],
+      [
+        "What to check before buying SEO tools",
+        "Check country databases, export allowances, project storage and access duration. If you need scheduled crawls or private client projects, verify these capabilities before paying. A direct subscription may suit intensive or confidential work better."
+      ]
+    ],
+    "faqs": [
+      [
+        "What is an SEO tool used for?",
+        "SEO software helps investigate keywords, links, search visibility and technical website issues. It does not guarantee rankings."
+      ],
+      [
+        "Do I need Ahrefs and Semrush together?",
+        "Not always. Their research capabilities overlap. Choose according to the reports you need and compare the applicable access limits."
+      ],
+      [
+        "Can SEO tools replace Google Search Console?",
+        "No. Search Console provides first-party Google Search performance and indexing information. Third-party tools supplement that data with research and estimates."
+      ],
+      [
+        "Can I run a full website audit with shared access?",
+        "Confirm crawler availability, crawl limits and whether you can export results. Different listings may provide different capabilities."
+      ]
+    ],
+    "summary": "Choose SEO software according to the research or audit you need to complete. Compare individual access and combo plans before checkout.",
+    "links": [
+      [
+        "keyword-tools",
+        "Keyword research tools"
+      ],
+      [
+        "backlink-tools",
+        "Backlink analysis tools"
+      ]
+    ]
+  },
+  "keyword-tools": {
+    "title": "Keyword Research Tools Group Buy | SEOGBTools",
+    "desc": "Compare keyword research tools for search volume, difficulty, competitor keywords and content planning. Browse prices and check report limits at SEOGBTools.",
+    "h1": "Group Buy Keyword Research Tools",
+    "intro": "Keyword research tools help you find the phrases people search for and understand the intent behind them. Use the catalog to compare software for discovering relevant topics and planning pages.",
+    "sections": [
+      [
+        "Find keywords by search intent",
+        "Begin with a product or service your website offers. Collect related queries and separate informational questions from purchase searches. Inspect actual search results before assigning keywords to landing pages."
+      ],
+      [
+        "How to compare keyword research software",
+        "Search volume is an estimate of demand. Keyword difficulty is a vendor-specific estimate of ranking competition. Compare country coverage, keyword suggestions, SERP snapshots and export options rather than treating scores from different platforms as identical."
+      ],
+      [
+        "Turn keyword data into a content plan",
+        "Group closely related queries by intent. Assign one primary page to each distinct need. For existing content, use Search Console queries to validate ideas and avoid creating overlapping pages."
+      ]
+    ],
+    "faqs": [
+      [
+        "What is keyword search volume?",
+        "It is an estimate of how frequently a query is searched within a specified market and period. Estimates vary by data source."
+      ],
+      [
+        "What is keyword difficulty?",
+        "It is a tool-specific estimate of ranking competition. Review actual search results and your own site before choosing a target."
+      ],
+      [
+        "How do I find long-tail keywords?",
+        "Start with a relevant topic and examine specific questions, modifiers and related searches. Check whether each phrase represents a useful audience need."
+      ],
+      [
+        "Can I export keyword lists?",
+        "Export availability and row limits depend on the selected tool and access arrangement. Confirm the allowance before buying."
+      ]
+    ],
+    "summary": "Compare keyword tools for relevant markets, useful suggestions and export needs. Use the findings to plan distinct pages instead of repeating the same keyword across multiple URLs.",
+    "links": [
+      [
+        "seo-tools",
+        "Website SEO tools"
+      ],
+      [
+        "backlink-tools",
+        "Backlink research tools"
+      ]
+    ]
+  },
+  "backlink-tools": {
+    "title": "Backlink Analysis Tools Group Buy | SEOGBTools",
+    "desc": "Compare backlink checker tools for referring domains, anchor text, lost links and competitor research. Review software prices and report limits at SEOGBTools.",
+    "h1": "Group Buy Backlink Analysis Tools",
+    "intro": "Backlink analysis tools help you examine which websites link to a domain, where those links point and how link profiles change. Compare software for competitor research, link reclamation and outreach planning.",
+    "sections": [
+      [
+        "How to analyze a backlink profile",
+        "Start with referring domains rather than raw link totals. Review linking pages, destination URLs and anchor text. Check whether links are relevant to your audience and whether important links point to broken pages."
+      ],
+      [
+        "Compare backlink databases and metrics",
+        "Ahrefs, Majestic and Moz use different indexes and proprietary metrics. Their reported link counts and authority estimates can differ. Compare data freshness, historical coverage and export access for your project."
+      ],
+      [
+        "Find useful outreach opportunities",
+        "Identify relevant publications linking to comparable resources. Create something genuinely useful before contacting them. Recover existing links to retired pages with appropriate redirects instead of buying links to manipulate rankings."
+      ]
+    ],
+    "faqs": [
+      [
+        "What is a referring domain?",
+        "A referring domain is a distinct website domain that links to the website being examined. One domain may provide many backlinks."
+      ],
+      [
+        "Why do backlink tools show different totals?",
+        "Each provider discovers, stores and updates links differently. No third-party index should be treated as a complete list of all links."
+      ],
+      [
+        "Are domain authority scores Google ranking factors?",
+        "Third-party authority scores are estimates created by tool providers. They are not Google ranking scores."
+      ],
+      [
+        "Can I export competitor backlinks?",
+        "Check the selected listing for export availability, report depth and row limits before purchasing."
+      ]
+    ],
+    "summary": "Choose a backlink research tool based on index coverage, historical reports and export requirements. Prioritize relevant links and useful resources over raw backlink counts.",
+    "links": [
+      [
+        "seo-tools",
+        "SEO research software"
+      ],
+      [
+        "keyword-tools",
+        "Keyword research software"
+      ]
+    ]
+  }
+};
 const populatedCategorySlugs=[];
 for(const slug of categorySlugs){
  const name=categoryMap.get(slug)||titleFromSlug(slug);
@@ -190,11 +339,12 @@ for(const slug of categorySlugs){
  const purposes={'seo-tools':'keyword research, competitor analysis and website audits','keyword-tools':'search demand, keyword difficulty and content planning','backlink-tools':'link prospecting, referring domains and backlink analysis','adspy-tools':'advertising research and competitor creative analysis','ai-content-tools':'content outlines, drafting and editing','ai-tools':'AI-assisted research, writing and creative workflows','ai-video-maker':'video scripting, generation and editing','amazon-tools':'Amazon product research and seller analysis','ecommerce-tools':'product research and online store planning','graphic-stock-tools':'stock images, vectors and creative assets','design-tools':'graphic design and visual content production','marketing-tools':'campaign planning and marketing research','online-courses-tools':'online learning and skill development','productivity':'task management and work organization','writing-tools':'writing, proofreading and content editing','video-editing':'video production and editing','youtube-tools':'video topic research and channel planning','streaming':'streaming content access','sound':'audio production and sound resources','social-media-tools':'social content planning and research'};
  const purpose=purposes[slug]||'the tasks described in each software listing';
  const listed=matched.slice(0,4).map(p=>decodeEntities(p.name).split(/group buy/i)[0].trim()).join(', ');
- const questions=[{q:'What can I find in this '+name+' category?',a:'This directory lists '+matched.length+' products for '+purpose+'.'+(listed?' Examples include '+listed+'.':'')},{q:'How do I choose access?',a:'Open a product listing to compare its price, access method and applicable limits before purchasing.'}];
+ const editorial=categoryEditorial[slug];
+ const questions=editorial?editorial.faqs.map(([q,a])=>({q,a})):[{q:'What can I find in this '+name+' category?',a:'This directory lists '+matched.length+' products for '+purpose+'.'+(listed?' Examples include '+listed+'.':'')},{q:'How do I choose access?',a:'Open a product listing to compare its price, access method and applicable limits before purchasing.'}];
  const faq=matched.length?'<section><h2>Frequently asked questions</h2>'+questions.map(v=>'<h3>'+esc(v.q)+'</h3><p>'+esc(v.a)+'</p>').join('')+'</section>':'';
  const schemas=matched.length?[{'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions.map(v=>({'@type':'Question',name:v.q,acceptedAnswer:{'@type':'Answer',text:v.a}}))}]:[];
- const body='<section class="sgb-shop"><div class="sgb-container"><h1>'+esc(name)+'</h1><p class="sgb-shop__lead">'+esc(name+' is a directory of software listings for '+purpose+'.')+'</p><h2>Browse '+esc(name)+'</h2><p>'+esc(matched.length+' listed products'+(listed?' including '+listed:'')+'.')+'</p><div class="sgb-products">'+(cards||'<p>'+esc(ui.category.empty)+'</p>')+'</div>'+(matched.length?'<section><h2>How to compare tools</h2><p>Choose a tool for '+esc(purpose)+'. Compare the individual listing, price and access conditions. Check whether the available features match your project before paying.</p></section>'+faq+'<section><h2>Summary</h2><p>'+esc('Compare '+name+' listings for '+purpose+' and choose access suited to your project.')+'</p></section>':'')+'<p><a href="/shop-group-buy-seo/">'+esc(ui.category.viewAll)+'</a></p></div></section>';
- write('product-category/'+slug,layout(name+' Group Buy | '+setting.brand,'Compare '+name+' listings at SEOGBTools for '+purpose+'. Review available software, prices and access conditions before choosing a tool.',body,'/product-category/'+slug+'/',matched[0]?productImage(matched[0]):'', '',schemas,matched.length?'index,follow':'noindex,follow'));
+ const body='<section class="sgb-shop"><div class="sgb-container"><h1>'+esc(editorial?.h1||name)+'</h1><p class="sgb-shop__lead">'+esc(editorial?.intro||name+' is a directory of software listings for '+purpose+'.')+'</p><h2>Browse '+esc(name)+'</h2><p>'+esc(matched.length+' listed products'+(listed?' including '+listed:'')+'.')+'</p><div class="sgb-products">'+(cards||'<p>'+esc(ui.category.empty)+'</p>')+'</div>'+(matched.length?(editorial?editorial.sections.map(([heading,copy])=>'<section><h2>'+esc(heading)+'</h2><p>'+esc(copy)+'</p></section>').join(''):'<section><h2>How to compare tools</h2><p>Choose a tool for '+esc(purpose)+'. Compare the individual listing, price and access conditions. Check whether the available features match your project before paying.</p></section>')+faq+'<section><h2>Summary</h2><p>'+esc(editorial?.summary||'Compare '+name+' listings for '+purpose+' and choose access suited to your project.')+'</p></section>'+(editorial?'<section><h2>Related tool categories</h2><ul>'+editorial.links.filter(([s])=>products.some(p=>assignedCategorySlugs(p).includes(s))).map(([s,label])=>'<li><a href="/product-category/'+esc(s)+'/">'+esc(label)+'</a></li>').join('')+'</ul></section>':''):'')+'<p><a href="/shop-group-buy-seo/">'+esc(ui.category.viewAll)+'</a></p></div></section>';
+ write('product-category/'+slug,layout(editorial?.title||name+' Group Buy | '+setting.brand,editorial?.desc||'Compare '+name+' listings at SEOGBTools for '+purpose+'. Review available software, prices and access conditions before choosing a tool.',body,'/product-category/'+slug+'/',matched[0]?productImage(matched[0]):'', '',schemas,matched.length?'index,follow':'noindex,follow'));
 }
 const archivePosts=posts.map(p=>'<article class="sgb-blog-card"><h2><a href="'+link(p.slug)+'">'+esc(p.title)+'</a></h2><p>'+esc(strip(p.excerpt||p.content).slice(0,160))+'</p></article>').join('');
 write('author/admin',layout(ui.misc.authorHeading+' - '+setting.brand,'Read articles and SEO resources published by the SEOGBTools editorial team.','<section class="sgb-blog"><div class="sgb-container"><h1>'+esc(ui.misc.authorHeading)+'</h1><div class="sgb-blog__grid">'+archivePosts+'</div></div></section>','/author/admin/'));
