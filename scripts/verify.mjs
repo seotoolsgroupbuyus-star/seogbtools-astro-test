@@ -57,6 +57,7 @@ console.log('PRODUCT IMAGE CHECK',JSON.stringify({products:productRecords.length
 
 if(routeExists('/home/'))failures.push('Duplicate /home/ route must not be generated');
 const redirects=fs.readFileSync('public/_redirects','utf8');
+if(!redirects.includes('/sitemap_index.xml /sitemap.xml 301'))failures.push('Legacy XML sitemap URL missing permanent redirect');
 for(const [old,target] of Object.entries(retiredProducts)){if(routeExists('/'+old+'/'))failures.push('Duplicate route generated: '+old);if(!routeExists('/'+target+'/'))failures.push('Missing redirect destination: '+target);if(!redirects.includes('/'+old+'/ /'+target+'/ 301'))failures.push('Missing permanent redirect: '+old);}
 if(routeExists('/group/'))failures.push('Duplicate old shop route');
 if(!redirects.includes('/group/ /shop-group-buy-seo/ 301'))failures.push('Missing legacy shop 301');
