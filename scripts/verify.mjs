@@ -96,6 +96,28 @@ if(!fs.existsSync(sitemapPath))failures.push('No sitemap.xml');
 if(!fs.existsSync(robotsPath))failures.push('No robots.txt');
 const sitemap=fs.existsSync(sitemapPath)?fs.readFileSync(sitemapPath,'utf8'):'';
 const robots=fs.existsSync(robotsPath)?fs.readFileSync(robotsPath,'utf8'):'';
+// Audit every sitemap entry, not only the homepage and sample products.
+const sitemapLocations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replace(/&amp;/g,'&'));
+const sitemapSet=new Set(sitemapLocations);
+if(sitemapSet.size!==sitemapLocations.length)failures.push('Duplicate XML sitemap URLs');
+for(const loc of sitemapSet){
+ try{
+  const u=new URL(loc);
+  if(u.origin!==domain||u.search||u.hash||!u.pathname.endsWith('/')){failures.push('Noncanonical sitemap URL: '+loc);continue;}
+  if(!routeExists(u.pathname)){failures.push('Sitemap URL has no rendered route: '+loc);continue;}
+  const html=htmlFor(u.pathname);
+  if(!html.includes('rel="canonical" href="'+loc+'"'))failures.push('Sitemap canonical mismatch: '+loc);
+  if(!html.includes('name="robots" content="index,follow"'))failures.push('Nonindexable URL in sitemap: '+loc);
+ }catch{failures.push('Invalid sitemap URL: '+loc);}
+}
+for(const {slug} of productRecords){
+ const loc=domain+'/'+encodeURIComponent(slug)+'/';
+ if(!sitemapSet.has(loc))failures.push('Active product absent from sitemap: '+slug);
+}
+const planSlugs=new Set(readJson('content/plans.json').map(p=>p.slug));
+const missingFocus=productRecords.filter(x=>!planSlugs.has(x.slug)&&!String(x.item.focusKeyword||'').trim()).map(x=>x.slug);
+if(missingFocus.length)warnings.push('Missing CMS focus keywords: '+missingFocus.join(', '));
+console.log('SITEMAP_AND_METADATA_AUDIT',JSON.stringify({sitemapUrls:sitemapSet.size,activeProducts:productRecords.length,missingFocusKeywords:missingFocus}));
 for(const old of Object.keys(retiredProducts))if(sitemap.includes('<loc>'+domain+'/'+old+'/</loc>'))failures.push('Retired product in sitemap: '+old);
 if(!robots.includes('Sitemap: '+domain+'/sitemap.xml'))failures.push('Bad robots sitemap location');
 for (const route of ['/','/shop-group-buy-seo/','/blog/','/ahrefs-group-buy/','/semrush-group-buy/']) {
