@@ -8,7 +8,9 @@
     "build": "node scripts/extract-site-images.mjs && npm run prepare:content && astro build",
     "dev": "node scripts/extract-site-images.mjs && npm run prepare:content && astro dev",
     "preview": "astro preview",
-    "test:content": "npm run prepare:content && node scripts/verify.mjs"
+    "test:content": "npm run prepare:content && node scripts/verify.mjs",
+    "audit:metadata": "node scripts/audit-metadata.mjs",
+    "audit:site": "npm run build && node scripts/verify.mjs && npm run audit:metadata"
   },
   "dependencies": {
     "astro": "^5.16.0",
