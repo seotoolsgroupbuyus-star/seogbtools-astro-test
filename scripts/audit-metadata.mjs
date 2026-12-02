@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const redirects=read('content/product-redirects.json');
+const plans=new Set(read('content/plans.json').map(p=>p.slug));
+const rows=fs.readdirSync('content/products').filter(f=>f.endsWith('.json')).map(f=>read(path.join('content/products',f))).filter(p=>!Object.hasOwn(redirects,p.slug)&&!plans.has(p.slug));
+const normalize=s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase();
+const fields=['seoTitle','seoDescription','focusKeyword','seoH1'];
+const duplicate=field=>{const map=new Map();for(const p of rows){const value=normalize(p[field]);if(value){if(!map.has(value))map.set(value,[]);map.get(value).push(p.slug)}}return [...map].filter(([,slugs])=>slugs.length>1).map(([value,slugs])=>({value,slugs}))};
+const report={activeProducts:rows.length,excludedRedirects:Object.keys(redirects).length,excludedPlans:plans.size,missing:rows.flatMap(p=>fields.filter(k=>!normalize(p[k])).map(field=>({slug:p.slug,field}))),duplicateTitles:duplicate('seoTitle'),duplicateDescriptions:duplicate('seoDescription'),duplicateFocusKeywords:duplicate('focusKeyword'),lengthWarnings:rows.flatMap(p=>[['seoTitle',30,60],['seoDescription',100,160]].filter(([k,min,max])=>String(p[k]||'').trim().length<min||String(p[k]||'').trim().length>max).map(([field,min,max])=>({slug:p.slug,field,length:String(p[field]||'').trim().length,value:p[field]}))),missingPrimaryPhrase:rows.filter(p=>!normalize(p.seoTitle).includes('group buy')).map(p=>p.slug)};
+console.log(JSON.stringify(report,null,2));
+if(report.missing.length||report.duplicateTitles.length||report.duplicateDescriptions.length)process.exitCode=1;
