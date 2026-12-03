@@ -1,0 +1,55 @@
+name: Audit semantic content coverage
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/audit-semantic.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and audit content
+        run: |
+          npm run prepare:content
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const redirects=read('content/product-redirects.json');
+          const plans=new Set(read('content/plans.json').map(p=>p.slug));
+          const strip=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
+          const norm=s=>strip(s).toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
+          const rows=fs.readdirSync('content/products').filter(f=>f.endsWith('.json')).map(f=>read(path.join('content/products',f))).filter(p=>!Object.hasOwn(redirects,p.slug)&&!plans.has(p.slug));
+          const blocks=new Map(),headingPatterns=new Map();
+          const products=rows.map(p=>{
+            const html=String(p.description||'');
+            const words=strip(html).split(/\s+/).filter(Boolean).length;
+            const headings=[...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(m=>({level:Number(m[1]),text:strip(m[2])}));
+            const jumps=headings.filter((h,i)=>h.level>(i?headings[i-1].level:1)+1);
+            const paragraphs=[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>norm(m[1])).filter(v=>v.split(' ').length>=25);
+            for(const v of new Set(paragraphs)){if(!blocks.has(v))blocks.set(v,[]);blocks.get(v).push(p.slug)}
+            const pattern=headings.map(h=>h.level).join(',');
+            if(!headingPatterns.has(pattern))headingPatterns.set(pattern,[]);
+            headingPatterns.get(pattern).push(p.slug);
+            const internal=[...html.matchAll(/href=["']([^"']+)["']/gi)].map(m=>m[1]).filter(u=>/^\/(?!\/)|^https?:\/\/(?:www\.)?seogbtools\.com\//i.test(u));
+            const noteCandidates=[...strip(html).matchAll(/.{0,40}(?:competitor research|internal writing notes|content source|as an ai language model|chatgpt generated).{0,40}/gi)].map(m=>m[0]);
+            return {slug:p.slug,category:p.category,words,headings,jumps,internal:[...new Set(internal)],noteCandidates};
+          });
+          const categoryDir='.generated/product-category';
+          const categories=fs.existsSync(categoryDir)?fs.readdirSync(categoryDir,{withFileTypes:true}).filter(e=>e.isDirectory()&&fs.existsSync(path.join(categoryDir,e.name,'index.html'))).map(e=>{const h=fs.readFileSync(path.join(categoryDir,e.name,'index.html'),'utf8');return {slug:e.name,headings:[...h.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(m=>strip(m[2])).slice(0,15),links:[...new Set([...h.matchAll(/href=["'](\/[^"']+)["']/gi)].map(m=>m[1]))].length}}):[];
+          const repeatedParagraphs=[...blocks].filter(([,slugs])=>slugs.length>=3).map(([paragraph,slugs])=>({paragraph,slugs})).sort((a,b)=>b.slugs.length-a.slugs.length);
+          const report={products,categories,repeatedParagraphs,headingPatterns:[...headingPatterns].sort((a,b)=>b[1].length-a[1].length)};
+          fs.writeFileSync('semantic-audit.json',JSON.stringify(report,null,2));
+          console.log('SEMANTIC_AUDIT',JSON.stringify({products:products.length,categories:categories.length,under100:products.filter(p=>p.words<100).map(p=>p.slug),under300:products.filter(p=>p.words>=100&&p.words<300).map(p=>p.slug),headingJumps:products.filter(p=>p.jumps.length).map(p=>({slug:p.slug,jumps:p.jumps})),noBodyLinks:products.filter(p=>!p.internal.length).map(p=>p.slug),notes:products.filter(p=>p.noteCandidates.length),repeatedParagraphs:repeatedParagraphs.slice(0,8),patternCounts:report.headingPatterns.slice(0,5).map(([pattern,slugs])=>({pattern,count:slugs.length}))}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semantic-audit
+          path: semantic-audit.json
