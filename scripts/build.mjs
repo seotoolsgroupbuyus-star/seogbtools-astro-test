@@ -219,7 +219,7 @@ const titleFromSlug=s=>s.split('-').map(x=>x.charAt(0).toUpperCase()+x.slice(1))
 const categoryEditorial={
   "seo-tools": {
     "title": "Premium SEO Tools Group Buy | Ahrefs & Semrush | SEOGBTools",
-    "desc": "Browse premium SEO tools for keyword research, competitor analysis, backlink checks and site audits. Compare individual listings and monthly plans at SEOGBTools.",
+    "desc": "Browse SEO tools for keyword research, competitor analysis, backlink checks and site audits. Compare individual listings and monthly plans at SEOGBTools.",
     "h1": "Premium SEO Tools Group Buy",
     "intro": "Find SEO software for researching search demand, checking backlinks and investigating competitor visibility. SEOGBTools lists individual SEO tools alongside monthly combo plans so you can compare the software you need before purchasing shared access.",
     "sections": [
@@ -514,7 +514,7 @@ const categoryEditorial={
     ]
   },
   "ai-content-tools": {
-    "title": "AI Content Tools Group Buy | AI Content Creation | SEOGBTools",
+    "title": "AI Content Tools Group Buy | AI Writing | SEOGBTools",
     "desc": "Compare AI content tools for blog posts, SEO content briefs, article writing and marketing copy. Browse AI content creation software at SEOGBTools.",
     "h1": "AI Content Tools Group Buy",
     "intro": "Find AI content creation tools for planning articles and preparing marketing copy. Whether you write for a blog or manage an online store you can compare software for drafting and improving content in one place. Browse the existing tool listings to check prices and choose access that suits your publishing needs.",
@@ -599,7 +599,7 @@ const categoryEditorial={
     ]
   },
   "writing-tools": {
-    "title": "Writing Tools Group Buy | Proofreading & Editing | SEOGBTools",
+    "title": "Writing Tools Group Buy | Grammar & Editing | SEOGBTools",
     "desc": "Compare premium writing tools for grammar checking, paraphrasing, proofreading and plagiarism detection. Explore writing software at SEOGBTools.",
     "h1": "Writing Tools Group Buy",
     "intro": "Find writing and editing tools that help you turn a rough draft into clear and readable text. Browse software for grammar checking and paraphrasing as well as originality checks. Compare the current listings to choose access that fits your writing needs and budget.",
@@ -931,7 +931,7 @@ const categoryEditorial={
     ]
   },
   "design-tools": {
-    "title": "Design Tools Group Buy | Graphic Design Software | SEOGBTools",
+    "title": "Design Tools Group Buy | Graphic Design | SEOGBTools",
     "desc": "Compare premium graphic design tools for social media graphics, presentations, mockups and branding. Explore design software at SEOGBTools.",
     "h1": "Design Tools Group Buy",
     "intro": "Explore graphic design tools for creating social media posts and business presentations as well as product visuals. Compare design editors and template platforms in one place. Browse the current listings to choose software that fits your creative projects and budget.",
@@ -1016,7 +1016,7 @@ const categoryEditorial={
     ]
   },
   "graphic-stock-tools": {
-    "title": "Graphic Stock Tools Group Buy | Stock Images & Vectors | SEOGBTools",
+    "title": "Graphic Stock Tools Group Buy | Stock Images | SEOGBTools",
     "desc": "Compare graphic stock tools for premium stock images, vectors, PNG graphics, icons, fonts and creative templates. Explore access at SEOGBTools.",
     "h1": "Graphic Stock Tools Group Buy",
     "intro": "Explore graphic stock tools for finding visual assets for websites and creative projects. Browse stock photography and vector libraries alongside platforms for icons and design templates. Compare current listings to choose the resources that fit your project requirements and budget.",
@@ -1267,7 +1267,7 @@ const categoryEditorial={
     ]
   },
   "online-courses-tools": {
-    "title": "Online Courses Tools Group Buy | Learning Platforms | SEOGBTools",
+    "title": "Online Courses & Learning Tools Group Buy | SEOGBTools",
     "desc": "Compare learning tools for online courses, professional training, creative skills and educational resources. Explore access options at SEOGBTools.",
     "h1": "Online Courses Tools Group Buy",
     "intro": "Explore learning tools for developing professional and creative skills through online education. Compare course libraries and reading resources according to the subjects you want to study. Browse current listings to choose access that fits your learning goals and budget.",
@@ -1352,7 +1352,7 @@ const categoryEditorial={
     ]
   },
   "productivity": {
-    "title": "Productivity Tools Group Buy | Office & Work Tools | SEOGBTools",
+    "title": "Productivity Tools Group Buy | Office Tools | SEOGBTools",
     "desc": "Compare productivity tools for task management, office documents, PDF workflows and collaboration. Explore software access at SEOGBTools.",
     "h1": "Productivity Tools Group Buy",
     "intro": "Find productivity software for organizing everyday work and preparing documents. Compare office suites and workspace tools alongside resources for PDF tasks and translation. Browse the current listings to choose software that fits your daily workflow and budget.",
@@ -1437,7 +1437,7 @@ const categoryEditorial={
     ]
   },
   "youtube-tools": {
-    "title": "YouTube Tools Group Buy | Video SEO & Channel Growth | SEOGBTools",
+    "title": "YouTube Tools Group Buy | Video SEO & Growth | SEOGBTools",
     "desc": "Compare YouTube tools for video keyword research, competitor channel analysis, topic discovery and thumbnail testing. Explore access at SEOGBTools.",
     "h1": "YouTube Tools Group Buy",
     "intro": "Explore YouTube SEO tools for discovering video topics and researching competing channels. Compare software for keyword research and video optimization to support your content planning. Browse the current listings to choose access that fits your channel and budget.",
@@ -1522,7 +1522,7 @@ const categoryEditorial={
     ]
   },
   "social-media-tools": {
-    "title": "Social Media Tools Group Buy | Content & Marketing | SEOGBTools",
+    "title": "Social Media Tools Group Buy | Marketing | SEOGBTools",
     "desc": "Compare social media tools for content planning, social posts, marketing copy and creative research. Explore software access at SEOGBTools.",
     "h1": "Social Media Tools Group Buy",
     "intro": "Explore social media software for planning posts and creating visual content. Compare resources for writing captions and producing graphics or videos for your audience. Browse current listings to choose access that fits your publishing workflow and budget.",
@@ -1611,7 +1611,7 @@ const categoryEditorial={
     ]
   },
   "ai-video-maker": {
-    "title": "AI Video Maker Tools Group Buy | AI Video Generation | SEOGBTools",
+    "title": "AI Video Maker Tools Group Buy | AI Video | SEOGBTools",
     "desc": "Compare AI video maker tools for AI avatars, text to video creation and marketing videos. Explore available software access at SEOGBTools.",
     "h1": "AI Video Maker Tools Group Buy",
     "intro": "Explore AI video maker tools for producing generated clips and presenter videos. Compare software for creating visual scenes from prompts and preparing videos from scripts. Browse the current listings for access options that match your production needs.",
@@ -1777,7 +1777,7 @@ const categoryEditorial={
     ]
   },
   "streaming": {
-    "title": "Streaming Tools Group Buy | Entertainment Platforms | SEOGBTools",
+    "title": "Streaming Tools Group Buy | Movies & TV | SEOGBTools",
     "desc": "Compare streaming access listings for movies, TV shows, anime and music. Review supported devices and subscription conditions at SEOGBTools.",
     "h1": "Streaming Tools Group Buy",
     "intro": "Browse streaming platform listings for entertainment and music. Compare access arrangements according to the content you enjoy and the devices you use. Check current subscription details before purchasing.",
