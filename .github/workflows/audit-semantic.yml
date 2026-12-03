@@ -27,13 +27,14 @@ jobs:
           const strip=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
           const norm=s=>strip(s).toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
           const rows=fs.readdirSync('content/products').filter(f=>f.endsWith('.json')).map(f=>read(path.join('content/products',f))).filter(p=>!Object.hasOwn(redirects,p.slug)&&!plans.has(p.slug));
-          const blocks=new Map(),headingPatterns=new Map();
+          const blocks=new Map(),headingPatterns=new Map(),withinPage=[];
           const products=rows.map(p=>{
             const html=String(p.description||'');
             const words=strip(html).split(/\s+/).filter(Boolean).length;
             const headings=[...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(m=>({level:Number(m[1]),text:strip(m[2])}));
             const jumps=headings.filter((h,i)=>h.level>(i?headings[i-1].level:1)+1);
             const paragraphs=[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>norm(m[1])).filter(v=>v.split(' ').length>=25);
+            const counts=new Map();for(const v of paragraphs)counts.set(v,(counts.get(v)||0)+1);for(const [paragraph,count] of counts)if(count>1)withinPage.push({slug:p.slug,count,paragraph});
             for(const v of new Set(paragraphs)){if(!blocks.has(v))blocks.set(v,[]);blocks.get(v).push(p.slug)}
             const pattern=headings.map(h=>h.level).join(',');
             if(!headingPatterns.has(pattern))headingPatterns.set(pattern,[]);
@@ -46,9 +47,9 @@ jobs:
           const categoryDir='.generated/product-category';
           const categories=fs.existsSync(categoryDir)?fs.readdirSync(categoryDir,{withFileTypes:true}).filter(e=>e.isDirectory()&&fs.existsSync(path.join(categoryDir,e.name,'index.html'))).map(e=>{const h=fs.readFileSync(path.join(categoryDir,e.name,'index.html'),'utf8');return {slug:e.name,headings:[...h.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(m=>strip(m[2])).slice(0,15),links:[...new Set([...h.matchAll(/href=["'](\/[^"']+)["']/gi)].map(m=>m[1]))].length}}):[];
           const repeatedParagraphs=[...blocks].filter(([,slugs])=>slugs.length>=3).map(([paragraph,slugs])=>({paragraph,slugs})).sort((a,b)=>b.slugs.length-a.slugs.length);
-          const report={products,categories,repeatedParagraphs,headingPatterns:[...headingPatterns].sort((a,b)=>b[1].length-a[1].length)};
+          const report={products,categories,repeatedParagraphs,withinPage,headingPatterns:[...headingPatterns].sort((a,b)=>b[1].length-a[1].length)};
           fs.writeFileSync('semantic-audit.json',JSON.stringify(report,null,2));
-          console.log('SEMANTIC_AUDIT',JSON.stringify({products:products.length,categories:categories.length,under100:products.filter(p=>p.words<100).map(p=>p.slug),under300:products.filter(p=>p.words>=100&&p.words<300).map(p=>p.slug),headingJumps:products.filter(p=>p.jumps.length).map(p=>({slug:p.slug,jumps:p.jumps})),noBodyLinks:products.filter(p=>!p.internal.length).map(p=>p.slug),notes:products.filter(p=>p.noteCandidates.length).map(p=>({slug:p.slug,notes:p.noteCandidates})),referenceSections:products.filter(p=>p.references.length).map(p=>p.slug),repeatedGroupCount:repeatedParagraphs.length,repeatedAffectedPages:[...new Set(repeatedParagraphs.flatMap(p=>p.slugs))].length,repeatedParagraphs:repeatedParagraphs.slice(0,8),patternCounts:report.headingPatterns.slice(0,5).map(([pattern,slugs])=>({pattern,count:slugs.length}))}));
+          console.log('SEMANTIC_AUDIT',JSON.stringify({products:products.length,categories:categories.length,under100:products.filter(p=>p.words<100).map(p=>p.slug),under300:products.filter(p=>p.words>=100&&p.words<300).map(p=>p.slug),headingJumps:products.filter(p=>p.jumps.length).map(p=>({slug:p.slug,jumps:p.jumps})),noBodyLinks:products.filter(p=>!p.internal.length).map(p=>p.slug),notes:products.filter(p=>p.noteCandidates.length).map(p=>({slug:p.slug,notes:p.noteCandidates})),referenceSections:products.filter(p=>p.references.length).map(p=>p.slug),repeatedGroupCount:repeatedParagraphs.length,repeatedAffectedPages:[...new Set(repeatedParagraphs.flatMap(p=>p.slugs))].length,withinPageGroups:withinPage.length,withinPageAffectedPages:[...new Set(withinPage.map(p=>p.slug))].length,repeatedParagraphs:repeatedParagraphs.map(p=>({paragraph:p.paragraph,slugs:p.slugs})),patternCounts:report.headingPatterns.slice(0,5).map(([pattern,slugs])=>({pattern,count:slugs.length}))}));
           JS
       - uses: actions/upload-artifact@v4
         with:
