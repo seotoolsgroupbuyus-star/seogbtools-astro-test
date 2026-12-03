@@ -1,0 +1,33 @@
+name: Audit active product metadata
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'content/products/**'
+      - 'content/product-redirects.json'
+      - 'content/plans.json'
+      - 'scripts/audit-metadata.mjs'
+      - '.github/workflows/audit-metadata.yml'
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate active product metadata
+        run: |
+          set -o pipefail
+          node scripts/audit-metadata.mjs | tee metadata-audit.json
+      - name: Upload metadata audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metadata-audit
+          path: metadata-audit.json
+          if-no-files-found: warn
