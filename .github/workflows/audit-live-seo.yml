@@ -1,0 +1,40 @@
+name: Audit live SEO HTTP responses
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/audit-live-seo.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run prepare:content
+      - name: Verify live URLs against generated sitemap and redirect rules
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const base='https://seogbtools.com';
+          const get=async(url)=>fetch(url,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'SEOGBTools-SEO-Audit/1.0'}});
+          const locs=s=>[...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replace(/&amp;/g,'&'));
+          const expected=locs(fs.readFileSync('public/sitemap.xml','utf8'));
+          const redirects=fs.readFileSync('public/_redirects','utf8').split(/\r?\n/).map(l=>l.trim().split(/\s+/)).filter(a=>a[2]==='301'&&a[0].startsWith('/')&&!a[0].includes('*'));
+          const tasks=[...expected.map(url=>({type:'page',url})),...redirects.map(([src,dst])=>({type:'redirect',url:new URL(src,base).href,target:new URL(dst,base).href})),{type:'robots',url:base+'/robots.txt'},{type:'sitemap',url:base+'/sitemap.xml'},{type:'headers',url:base+'/assets/css/main.css'}];
+          const results=[]; let cursor=0;
+          async function worker(){while(cursor<tasks.length){const t=tasks[cursor++];const row={...t,issues:[]};try{const r=await get(t.url);row.status=r.status;row.location=r.headers.get('location');row.cache=r.headers.get('cache-control');row.nosniff=r.headers.get('x-content-type-options');row.referrerPolicy=r.headers.get('referrer-policy');const body=await r.text();if(t.type==='redirect'){if(r.status!==301)row.issues.push('expected 301');if(!row.location||new URL(row.location,t.url).href!==t.target)row.issues.push('wrong redirect target');}else{if(r.status!==200)row.issues.push('expected 200');if(t.type==='page'){const attrs=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map(m=>[m[1].toLowerCase(),m[2]]));const links=[...body.matchAll(/<link\b[^>]*>/gi)].map(m=>attrs(m[0]));row.canonical=links.find(a=>a.rel==='canonical')?.href||null;if(row.canonical!==t.url)row.issues.push('canonical mismatch');const robots=[...body.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).filter(a=>/^(robots|googlebot)$/i.test(a.name||'')).map(a=>a.content||'').join(' ');if(/\bnoindex\b/i.test(robots+' '+(r.headers.get('x-robots-tag')||'')))row.issues.push('noindex');}if(t.type==='sitemap'){const actual=locs(body);row.count=actual.length;row.missing=expected.filter(u=>!actual.includes(u));row.extra=actual.filter(u=>!expected.includes(u));if(row.missing.length||row.extra.length)row.issues.push('sitemap mismatch');}if(t.type==='robots'&&!body.includes('Sitemap: '+base+'/sitemap.xml'))row.issues.push('sitemap directive missing');}}catch(e){row.issues.push(String(e.message));}results.push(row);}}
+          await Promise.all(Array.from({length:4},worker));
+          const report={date:new Date().toISOString(),total:results.length,issues:results.filter(r=>r.issues.length),results};
+          fs.writeFileSync('live-seo-audit.json',JSON.stringify(report,null,2));
+          console.log('LIVE_SEO_AUDIT',JSON.stringify({total:report.total,issues:report.issues.length,examples:report.issues.slice(0,15),special:results.filter(r=>['sitemap','robots','headers'].includes(r.type))}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-seo-audit
+          path: live-seo-audit.json
