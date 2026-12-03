@@ -51,6 +51,63 @@ export default defineConfig({
           if(remaining>=1000000)report.heavyRemaining.push({file:relative,bytes:remaining});
         }
         console.log('LOSSLESS_IMAGE_OPTIMIZATION', JSON.stringify(report));
+        // Preserve original URLs; add smaller PNG candidates only to explicitly sized lazy images.
+        const distRoot = fileURLToPath(dir);
+        const pages = walk(distRoot).filter(file => /\.html$/i.test(file));
+        const variants = new Map();
+        const responsive = { pages: 0, tags: 0, variants: 0, errors: [] };
+        for (const page of pages) {
+          const html = fs.readFileSync(page,'utf8');
+          const tags = [...html.matchAll(/<img\b[^>]*>/gi)];
+          const replacements = new Map();
+          for (const [tag] of tags) {
+            if (!/\bloading=["']lazy["']/i.test(tag) || /\bsrcset\s*=/i.test(tag)) continue;
+            const src = tag.match(/\bsrc=["'](\/assets\/images\/[^"'?#]+\.png)["']/i)?.[1];
+            const width = Number(tag.match(/\bwidth=["'](\d+)["']/i)?.[1]);
+            if (!src || ![320,800].includes(width)) continue;
+            const key = src + ':' + width;
+            if (!variants.has(key)) {
+              let result = null;
+              try {
+                const source = path.resolve(distRoot,'.'+decodeURIComponent(src));
+                if (!source.startsWith(imageRoot+path.sep) || !fs.existsSync(source)) { variants.set(key,null); continue; }
+                const bytes = fs.statSync(source).size;
+                if (bytes >= 250000) {
+                  const meta = await sharp(source).metadata();
+                  if (meta.width > width*2 && (meta.pages||1)===1 && !meta.icc && !meta.orientation && !meta.exif) {
+                    const targetWidth = width*2;
+                    const candidate = await sharp(source).resize({width:targetWidth,withoutEnlargement:true}).png({compressionLevel:9,adaptiveFiltering:true}).toBuffer();
+                    if (candidate.length < bytes*0.85) {
+                      const dest = source.replace(/\.png$/i,'.responsive-'+targetWidth+'.png');
+                      if (!fs.existsSync(dest)) {
+                        fs.writeFileSync(dest,candidate);
+                        result = {url:src.replace(/\.png$/i,'.responsive-'+targetWidth+'.png'),width:targetWidth,originalWidth:meta.width};
+                        responsive.variants++;
+                      }
+                    }
+                  }
+                }
+              } catch(error) { responsive.errors.push({src,error:String(error.message)}); }
+              variants.set(key,result);
+            }
+            const v=variants.get(key);
+            if (!v) continue;
+            replacements.set(tag,tag.replace(/(\s*\/?>)$/,' srcset="'+v.url+' '+v.width+'w, '+src+' '+v.originalWidth+'w" sizes="auto, '+width+'px"$1'));
+          }
+          if (replacements.size) {
+            fs.writeFileSync(page,html.replace(/<img\b[^>]*>/gi,tag=>{if(!replacements.has(tag))return tag;responsive.tags++;return replacements.get(tag);}));
+            responsive.pages++;
+          }
+        }
+        console.log('RESPONSIVE_IMAGE_AUDIT',JSON.stringify(responsive));
+        // Report references, including non-HTML text assets; do not delete legacy artwork.
+        const heavySvgRefs=[];
+        for(const file of walk(distRoot)) {
+          if (!/\.(html|css|js|json|xml|txt|svg)$/i.test(file) || /[\\/]Title-Slide\.svg$/i.test(file)) continue;
+          if (/Title-Slide\.svg/i.test(fs.readFileSync(file,'utf8'))) heavySvgRefs.push(path.relative(distRoot,file));
+        }
+        console.log('HEAVY_SVG_USAGE',JSON.stringify({file:'Title-Slide.svg',references:heavySvgRefs,removed:false}));
+
 
       },
     },
