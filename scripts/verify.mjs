@@ -240,6 +240,42 @@ for(const file of allGeneratedHtml){
 for(const [title,count] of titleCounts)if(count>1)warnings.push('Duplicate rendered title ('+count+'): '+title);
 for(const [description,count] of descriptionCounts)if(count>1)warnings.push('Duplicate rendered meta description ('+count+'): '+description);
 if(internalLinkIssues.length)failures.push('Broken internal links/assets: '+JSON.stringify(internalLinkIssues.slice(0,20)));
+// Verify generated structured data and legacy category redirect destinations.
+let breadcrumbPages=0,articlePages=0,categoryRedirects=0;
+for(const file of allGeneratedHtml){
+ const html=fs.readFileSync(file,'utf8');
+ const rel=path.relative(base,file);
+ const route='/'+rel.replace(/index\.html$/,'').replace(/\\/g,'/');
+ const canonical=domain+route;
+ const schemas=[];
+ for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){
+  try{schemas.push(JSON.parse(m[1]));}catch{failures.push('Invalid JSON-LD: '+rel);}
+ }
+ const slug=route.replace(/^\/|\/$/g,'');
+ const isProduct=productRecords.some(p=>p.slug===slug);
+ const isPost=all.some(p=>p.group==='posts'&&p.slug===slug);
+ const isCategory=route.startsWith('/product-category/');
+ if(isProduct||isPost||isCategory){
+  const trails=schemas.filter(x=>x['@type']==='BreadcrumbList');
+  if(trails.length!==1)failures.push('Expected one breadcrumb schema: '+rel);
+  else{
+   const items=trails[0].itemListElement||[];
+   if(items.length<2||items[0]?.item!==domain+'/'||items.at(-1)?.item!==canonical||items.some((v,i)=>v.position!==i+1||!v.name||typeof v.item!=='string'||!v.item.startsWith(domain+'/')||!routeExists(v.item.slice(domain.length))))failures.push('Invalid breadcrumb hierarchy: '+rel);
+   else breadcrumbPages++;
+  }
+ }
+ if(isPost){
+  const articles=schemas.filter(x=>x['@type']==='BlogPosting'||x['@type']==='Article');
+  if(articles.length!==1||!articles[0].headline||articles[0].url!==canonical||articles[0].mainEntityOfPage?.['@id']!==canonical)failures.push('Invalid article schema: '+rel);
+  else articlePages++;
+ }
+}
+for(const m of redirects.matchAll(/^\/product-category\/([a-z0-9-]+)\/\s+\/product-category\/([a-z0-9-]+)\/\s+301\s*$/gm)){
+ const old='/product-category/'+m[1]+'/',target='/product-category/'+m[2]+'/';
+ if(routeExists(old)||!routeExists(target)||sitemapSet.has(domain+old)||!sitemapSet.has(domain+target))failures.push('Invalid category redirect: '+old+' -> '+target);
+ else categoryRedirects++;
+}
+console.log('STRUCTURED_DATA_AND_REDIRECT_AUDIT',JSON.stringify({breadcrumbPages,articlePages,categoryRedirects}));
 const legacyInternalTargets=['/shop/','/group/',...Object.keys(retiredProducts).map(slug=>'/'+slug+'/')];
 for(const file of allGeneratedHtml){
  const html=fs.readFileSync(file,'utf8');
