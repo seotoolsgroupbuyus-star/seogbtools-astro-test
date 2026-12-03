@@ -100,13 +100,19 @@ export default defineConfig({
           }
         }
         console.log('RESPONSIVE_IMAGE_AUDIT',JSON.stringify(responsive));
-        // Report references, including non-HTML text assets; do not delete legacy artwork.
+        // Exclude legacy SVG from deployment only when generated text contains no references.
         const heavySvgRefs=[];
         for(const file of walk(distRoot)) {
           if (!/\.(html|css|js|json|xml|txt|svg)$/i.test(file) || /[\\/]Title-Slide\.svg$/i.test(file)) continue;
           if (/Title-Slide\.svg/i.test(fs.readFileSync(file,'utf8'))) heavySvgRefs.push(path.relative(distRoot,file));
         }
-        console.log('HEAVY_SVG_USAGE',JSON.stringify({file:'Title-Slide.svg',references:heavySvgRefs,removed:false}));
+        const legacySvg = path.join(imageRoot,'site','Title-Slide.svg');
+        let svgRemovedBytes = 0;
+        if (heavySvgRefs.length === 0 && fs.existsSync(legacySvg)) {
+          svgRemovedBytes = fs.statSync(legacySvg).size;
+          fs.unlinkSync(legacySvg);
+        }
+        console.log('HEAVY_SVG_USAGE',JSON.stringify({file:'Title-Slide.svg',references:heavySvgRefs,removed:svgRemovedBytes>0,removedBytes:svgRemovedBytes}));
 
 
       },
