@@ -39,15 +39,16 @@ jobs:
             if(!headingPatterns.has(pattern))headingPatterns.set(pattern,[]);
             headingPatterns.get(pattern).push(p.slug);
             const internal=[...html.matchAll(/href=["']([^"']+)["']/gi)].map(m=>m[1]).filter(u=>/^\/(?!\/)|^https?:\/\/(?:www\.)?seogbtools\.com\//i.test(u));
-            const noteCandidates=[...strip(html).matchAll(/.{0,40}(?:competitor research|internal writing notes|content source|as an ai language model|chatgpt generated).{0,40}/gi)].map(m=>m[0]);
-            return {slug:p.slug,category:p.category,words,headings,jumps,internal:[...new Set(internal)],noteCandidates};
+            const noteCandidates=[...strip(html).matchAll(/.{0,40}(?:internal writing notes|as an ai language model|chatgpt generated).{0,40}/gi)].map(m=>m[0]);
+            const references=headings.filter(h=>/^(references|sources|content sources)$/i.test(h.text));
+            return {slug:p.slug,category:p.category,words,headings,jumps,internal:[...new Set(internal)],noteCandidates,references};
           });
           const categoryDir='.generated/product-category';
           const categories=fs.existsSync(categoryDir)?fs.readdirSync(categoryDir,{withFileTypes:true}).filter(e=>e.isDirectory()&&fs.existsSync(path.join(categoryDir,e.name,'index.html'))).map(e=>{const h=fs.readFileSync(path.join(categoryDir,e.name,'index.html'),'utf8');return {slug:e.name,headings:[...h.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(m=>strip(m[2])).slice(0,15),links:[...new Set([...h.matchAll(/href=["'](\/[^"']+)["']/gi)].map(m=>m[1]))].length}}):[];
           const repeatedParagraphs=[...blocks].filter(([,slugs])=>slugs.length>=3).map(([paragraph,slugs])=>({paragraph,slugs})).sort((a,b)=>b.slugs.length-a.slugs.length);
           const report={products,categories,repeatedParagraphs,headingPatterns:[...headingPatterns].sort((a,b)=>b[1].length-a[1].length)};
           fs.writeFileSync('semantic-audit.json',JSON.stringify(report,null,2));
-          console.log('SEMANTIC_AUDIT',JSON.stringify({products:products.length,categories:categories.length,under100:products.filter(p=>p.words<100).map(p=>p.slug),under300:products.filter(p=>p.words>=100&&p.words<300).map(p=>p.slug),headingJumps:products.filter(p=>p.jumps.length).map(p=>({slug:p.slug,jumps:p.jumps})),noBodyLinks:products.filter(p=>!p.internal.length).map(p=>p.slug),notes:products.filter(p=>p.noteCandidates.length),repeatedParagraphs:repeatedParagraphs.slice(0,8),patternCounts:report.headingPatterns.slice(0,5).map(([pattern,slugs])=>({pattern,count:slugs.length}))}));
+          console.log('SEMANTIC_AUDIT',JSON.stringify({products:products.length,categories:categories.length,under100:products.filter(p=>p.words<100).map(p=>p.slug),under300:products.filter(p=>p.words>=100&&p.words<300).map(p=>p.slug),headingJumps:products.filter(p=>p.jumps.length).map(p=>({slug:p.slug,jumps:p.jumps})),noBodyLinks:products.filter(p=>!p.internal.length).map(p=>p.slug),notes:products.filter(p=>p.noteCandidates.length).map(p=>({slug:p.slug,notes:p.noteCandidates})),referenceSections:products.filter(p=>p.references.length).map(p=>p.slug),repeatedGroupCount:repeatedParagraphs.length,repeatedAffectedPages:[...new Set(repeatedParagraphs.flatMap(p=>p.slugs))].length,repeatedParagraphs:repeatedParagraphs.slice(0,8),patternCounts:report.headingPatterns.slice(0,5).map(([pattern,slugs])=>({pattern,count:slugs.length}))}));
           JS
       - uses: actions/upload-artifact@v4
         with:
