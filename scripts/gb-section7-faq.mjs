@@ -1,4 +1,4 @@
-/** Section 7 FAQ: approved DigitaVision layout, original editable SEOGBTools content. */
+/** Homepage FAQ section using editable site content. */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
 const plus='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const whats='<svg viewBox="0 0 256 256" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M45 177a96 96 0 1 1 34 34L45 220a8 8 0 0 1-10-10z"/><path d="M152 184a80 80 0 0 1-80-80 28 28 0 0 1 28-28l18 28-9 16a48 48 0 0 0 23 24l16-9 28 18a28 28 0 0 1-24 31z"/></svg>';

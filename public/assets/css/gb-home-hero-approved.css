@@ -1,4 +1,4 @@
-/* Approved Hero Only — Toolsurf geometry; scoped to homepage hero, brand palette from SEOGBTools. */
+/* Homepage hero styling with the site brand palette. */
 .sgb-hero.sgb-hero--toolsurf{--gb-bg:#f2faf9;--gb-ink:#10233e;--gb-text:#394c60;--gb-teal:#0d9488;--gb-orange:#f97316;position:relative;min-height:0;display:block;overflow:hidden;isolation:isolate;padding:clamp(28px,5vw,64px) 0 0;background:linear-gradient(180deg,#eef7f5 0%,#eef7f5 42%,#f2faf9 78%);color:var(--gb-ink);text-align:center;font-family:Inter,Arial,system-ui,sans-serif;line-height:1.65}
 .sgb-hero.sgb-hero--toolsurf *{box-sizing:border-box}
 .sgb-hero--toolsurf .sgb-hero__ts-pic{position:absolute;z-index:0;inset:-68px 0 -232px;pointer-events:none;background-image:url("/assets/images/home/hero-sea-light-desktop.webp");background-size:cover;background-repeat:no-repeat;background-position:center top;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 55%,#000 77%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 55%,#000 77%,#000 82%,transparent 100%)}
