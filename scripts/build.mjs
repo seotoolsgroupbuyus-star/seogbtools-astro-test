@@ -55,6 +55,24 @@ function write(route,body){let dir=path.join(out,route);fs.mkdirSync(dir,{recurs
 fs.rmSync(out,{recursive:true,force:true});// Astro copies public/ into dist during build.
 const productImageMap=prepareProductImages(products);
 const productImage=p=>productImageMap[p.slug]?.web||'/assets/images/tools/seo-tools.svg';
+const homeImageMap=new Map();
+const homeImageDir=path.join(root,'public','assets','images','home-optimized');
+fs.mkdirSync(homeImageDir,{recursive:true});
+const sharp=(await import('sharp')).default;
+for(const p of products){
+ const original=productImage(p);
+ if(!/\.(png|jpe?g|webp|avif)$/i.test(original))continue;
+ const input=path.join(root,'public',decodeURIComponent(original).replace(/^\/+/, ''));
+ try{
+  const name=p.slug+'.webp';
+  const dest=path.join(homeImageDir,name);
+  await sharp(input).rotate().resize({width:640,height:640,fit:'inside',withoutEnlargement:true}).webp({quality:82}).toFile(dest);
+  homeImageMap.set(p.slug,'/assets/images/home-optimized/'+encodeURIComponent(name));
+ }catch(e){console.warn('Homepage image optimization fallback:',p.slug,e.message);}
+}
+console.log('HOME_OPTIMIZED_IMAGES',homeImageMap.size);
+const homeProductImage=p=>homeImageMap.get(p.slug)||productImage(p);
+
 fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'product-image-map.json'),JSON.stringify(productImageMap,null,2)+'\n');
 const link=(slug)=>`/${encodeURIComponent(retiredProducts[slug]||slug)}/`;
@@ -109,7 +127,7 @@ function homepage(){
  const h=home, catalog=products.filter(p=>!plans.some(q=>q.slug===p.slug)), picks=['ahrefs-group-buy','semrush-group-buy','moz-group-buy','canva-pro-group-buy','chatgpt-group-buy','grammarly-group-buy','envato-elements-group-buy','freepik-group-buy'];
  const popular=[...new Set([...picks.map(s=>catalog.find(p=>p.slug===s)).filter(Boolean),...catalog])].slice(0,12);
  const groups=[["SEO Tools","seo-tools"],["AI Tools","ai-tools"],["Design Tools","design-tools"],["Writing Tools","writing-tools"],["E-commerce Tools","ecommerce-tools"],["Video Tools","video-editing"],["Keyword Tools","keyword-tools"],["Backlink Tools","backlink-tools"],["Marketing Tools","marketing-tools"],["Graphic Stock Tools","graphic-stock-tools"],["Learning Tools","online-courses-tools"],["Productivity","productivity"],["AI Content Tools","ai-content-tools"],["Amazon Tools","amazon-tools"],["AdSpy Tools","adspy-tools"],["AI Video Maker","ai-video-maker"],["Social Media Tools","social-media-tools"],["YouTube Tools","youtube-tools"],["Sound Tools","sound"],["Streaming","streaming"]].map(([name,slug])=>({name,slug,items:catalog.filter(p=>assignedCategorySlugs(p).includes(slug))})).filter(g=>g.items.length);
- const img=(p,lazy=true)=>'<img src="'+esc(productImage(p))+'" alt="'+esc(decodeEntities(p.name))+'" '+(lazy?'loading="lazy" decoding="async"':'loading="eager" decoding="async"')+' width="320" height="210">';
+ const img=(p,lazy=true)=>'<img src="'+esc(homeProductImage(p))+'" alt="'+esc(decodeEntities(p.name))+'" '+(lazy?'loading="lazy" decoding="async"':'loading="eager" decoding="async"')+' width="320" height="210">';
  const card=p=>'<article class="en-product" data-find="'+esc((p.name+' '+displayCategory(p)).toLowerCase())+'"><a href="'+link(p.slug)+'">'+img(p)+'<h3>'+esc(decodeEntities(p.name))+'</h3></a><p>'+esc(displayCategory(p))+'</p><strong>$'+esc(p.salePrice||p.price||'')+'</strong></article>';
  const track=(list)=>[...list,...list].map((p,i)=>'<div'+(i>=list.length?' aria-hidden="true"':'')+'>'+img(p,i>=4).replace('decoding="async"',i<4?'decoding="async" fetchpriority="high"':'decoding="async" fetchpriority="low"')+'</div>').join('');
  const extra=h.extra||{};
