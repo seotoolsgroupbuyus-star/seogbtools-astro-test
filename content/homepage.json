@@ -2,7 +2,7 @@
   "hero": {
     "title": "Group Buy SEO Tools",
     "subtitle": "for Freelancers and Agencies",
-    "lead": "SEOGBTools offers shared access to premium SEO, AI writing and design software through individual listings and six monthly combo plans. Compare Ahrefs, Semrush and Moz for keyword research, backlink analysis and competitor research. Choose the tools you need and check their access limits before ordering.",
+    "lead": "Access premium SEO, AI writing and creative tools through individual listings and six monthly packages. Research keywords with Semrush, investigate backlinks with Ahrefs, or explore software for content and design. Compare the tools, prices and access conditions before choosing a subscription.",
     "primaryButton": "Get started",
     "secondaryButton": "View pricing",
     "stat2": "Reliable",
@@ -13,31 +13,31 @@
   "why": {
     "eyebrow": "Why Choose Us",
     "title": "Why Choose SEOGBTools for Group Buy SEO Tools?",
-    "lead": "Choose software around your actual workflow, budget and account requirements.",
+    "lead": "Choose software with a clear understanding of what your subscription offers, how access works and where to get assistance.",
     "cards": [
       {
-        "title": "SEO research in one place",
-        "description": "Find tools for keyword discovery, competitor research and backlink analysis in the SEO catalog."
+        "title": "Research across multiple SEO disciplines",
+        "description": "Use the catalog to find keyword research, backlink intelligence, competitor analysis and technical SEO software for different stages of website optimization."
       },
       {
-        "title": "Flexible package choices",
-        "description": "Choose an individual tool or compare six monthly packages for different workflows."
+        "title": "Flexible software selection",
+        "description": "Choose individual access for a focused task or a package for workflows that combine SEO, writing and creative software."
       },
       {
-        "title": "Clear access information",
-        "description": "Review product-specific usage limits and contact support about the reports you need."
+        "title": "Tool-specific access information",
+        "description": "Review product descriptions for the listed access method, usage allowances and any restrictions relevant to your research."
       },
       {
-        "title": "Tools for content and design",
-        "description": "Explore writing assistants, graphic resources and video tools alongside SEO software."
+        "title": "Guidance before ordering",
+        "description": "Ask support about browser requirements, current availability and features needed for your project before completing checkout."
       },
       {
-        "title": "Compare subscription costs",
-        "description": "Use the budget calculator to compare listed package prices with your current software expenses."
+        "title": "Central member portal",
+        "description": "Continue to the member portal to review payment options, order a subscription and follow the activation instructions."
       },
       {
-        "title": "Help before ordering",
-        "description": "Contact our team about payment, setup and service policies before choosing access."
+        "title": "Clear service conditions",
+        "description": "Review the published terms and refund policy before purchasing. Shared access is not identical to a dedicated vendor account."
       }
     ]
   },
@@ -77,7 +77,7 @@
   "how": {
     "eyebrow": "How it works",
     "title": "How Do Group Buy SEO Tools Work?",
-    "lead": "Create an account, select the software you need and follow the checkout and activation instructions in the member portal."
+    "lead": "Start by identifying the software your project requires, then review the selected subscription and complete checkout through the member portal."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -91,10 +91,10 @@
     ]
   },
   "extra": {
-    "quickTitle": "Group Buy SEO Tools for Your Daily Workflow",
+    "quickTitle": "Explore SEO, AI and Creative Software",
     "categoryTitle": "Browse Tools by Category",
     "aboutTitle": "What Are Group Buy SEO Tools?",
-    "aboutText": "Group buy SEO tools are software access offers that share resources across subscribers rather than providing a separate full vendor subscription to every buyer. They can reduce subscription spending for keyword research, backlink checks and content planning. Access methods, report limits and account privacy vary by tool. Compare those conditions with a direct subscription before purchasing.",
+    "aboutText": "Group buy SEO tools provide shared software access rather than a separate vendor subscription for every customer. This model can reduce the cost of researching keywords, checking backlinks and planning content. Unlike dedicated accounts, shared access may have different credit allowances, export restrictions and project permissions. Review the access method, privacy requirements and vendor terms for the specific tool before subscribing.",
     "finderTitle": "Find the Right SEO Tools Plan",
     "compareTitle": "Single Tools vs Combo Plans",
     "savingsTitle": "Compare Your Subscription Costs",
@@ -103,7 +103,7 @@
     "paymentTitle": "Payment & Activation",
     "limitsTitle": "Usage Limits & Service Policies",
     "blogTitle": "Latest Blog Articles",
-    "ctaTitle": "Find the Right Group Buy SEO Tools",
+    "ctaTitle": "Choose the SEO Tools That Fit Your Workflow",
     "checkoutStrip": {
       "title": "Online Checkout & WhatsApp Support",
       "description": "Review available payment options in the member portal. Need help with payment or activation? Contact our team on WhatsApp."
