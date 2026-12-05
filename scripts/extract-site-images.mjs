@@ -37,3 +37,17 @@ for (const [source, target] of renames) {
   if (fs.existsSync(from)) fs.renameSync(from, to);
   console.log('Prepared', target);
 }
+
+// Extract only the approved Ahrefs master artwork from the uploaded archive.
+const masterArchive=path.join(dir,'Ahrefs-Master-GitHub-Assets (2).zip');
+if(fs.existsSync(masterArchive)){
+ const entries=execFileSync('unzip',['-Z1',masterArchive],{encoding:'utf8'}).split(/\r?\n/);
+ for(const name of ['ahrefs-master-featured.webp','ahrefs-master-keywords.webp','ahrefs-master-backlinks.webp']){
+  const matches=entries.filter(e=>path.posix.basename(e)===name);
+  if(matches.length!==1)throw new Error('Expected one Ahrefs image: '+name);
+  const bytes=execFileSync('unzip',['-p',masterArchive,matches[0]],{maxBuffer:10*1024*1024});
+  if(bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')throw new Error('Invalid WebP: '+name);
+  fs.writeFileSync(path.join(dir,name),bytes);
+  console.log('Prepared',name,bytes.length,'bytes');
+ }
+}
