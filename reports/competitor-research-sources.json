@@ -1,0 +1,78 @@
+{
+  "updated": "2026-12-05",
+  "purpose": "Internal editorial research only. Never publish source names, competitor pricing, or unverified service claims in product descriptions.",
+  "sources": [
+    "groupbuyseotools.org",
+    "toolzbuy.com",
+    "groupbuyservices.com",
+    "digitavision.com",
+    "noxtools.com",
+    "supremseo.com",
+    "seoshope.com",
+    "semrushtoolz.com",
+    "seogroupsbuy.com"
+  ],
+  "ninthSource": {
+    "homepage": "https://seogroupsbuy.com/",
+    "ahrefs": "https://seogroupsbuy.com/ahrefs-group-buy/",
+    "guides": "https://seogroupsbuy.com/how-to-choose-seo-group-buy-plan/",
+    "limits": "https://seogroupsbuy.com/tool-limits/",
+    "status": "https://seogroupsbuy.com/tool-status/",
+    "advertisedCatalog": 134,
+    "plans": [
+      [
+        "Lite",
+        5.5,
+        22
+      ],
+      [
+        "Designer",
+        7.5,
+        34
+      ],
+      [
+        "Writer",
+        8.99,
+        33
+      ],
+      [
+        "Starter",
+        8.99,
+        101
+      ],
+      [
+        "Ahrefs Combo",
+        20,
+        67
+      ],
+      [
+        "Mega",
+        35.99,
+        134
+      ]
+    ],
+    "researchPatterns": [
+      "Tool-to-plan finder",
+      "Plan comparison by audience",
+      "Access mode and billing summary",
+      "Included versus restricted modules",
+      "Practical product-specific workflow",
+      "Session privacy checklist",
+      "Official versus shared subscription comparison",
+      "Status and fair-use guides",
+      "Four-step purchase flow",
+      "Buyer suitability and FAQs"
+    ],
+    "ahrefsResearch": [
+      "Site Explorer, Keywords Explorer, Content Gap, Content Explorer and CSV export questions",
+      "API, persistent projects, bulk queries, private history and account controls as restriction topics",
+      "Compare referring domains, evaluate keyword difficulty and prioritize content opportunities",
+      "Source advertises cloud access; target listing currently describes Chrome extension, so do not overwrite without confirmation"
+    ],
+    "cautions": [
+      "Source has inconsistent Ahrefs Combo and Mega counts: 67/134 in hero versus 55/109 in lower sections.",
+      "Do not import trial, refund, activation, access method, credit, price, payment or support promises without target verification.",
+      "Use original prose and target-specific facts; preserve target checkout, metadata and images."
+    ]
+  }
+}
