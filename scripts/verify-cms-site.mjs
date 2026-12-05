@@ -25,7 +25,8 @@ if(mode==='prepare'){
   labels.product.related='CMS Related Tools Heading';
   labels.blog.eyebrow='CMS Blog Archive Label';
   labels.category.viewAll='CMS View Category Tools';
-  labels.spotlight.featuredTitle='CMS Featured Tools Heading';
+  home.tools.title='CMS Popular Tools Heading';
+  write('content/homepage.json',home);
   labels.account.message='CMS Portal Intro';
   write('content/ui-labels.json',labels);
   console.log('Prepared safe CMS test edits in disposable CI checkout');
@@ -36,7 +37,7 @@ if(mode==='prepare'){
   assert.ok(html.includes('cms-favicon.svg'),'CMS favicon missing on homepage');
   const productFile=fs.readdirSync('dist').filter(p=>p!=='index.html'&&p!=='_astro').find(p=>fs.existsSync('dist/'+p+'/index.html')&&fs.readFileSync('dist/'+p+'/index.html','utf8').includes('CMS Related Tools Heading'));
   assert.ok(productFile,'Product page missing changed Related Tools heading');
-  for(const [file,needle] of [['dist/index.html','CMS Featured Tools Heading'],['dist/blog/index.html','CMS Blog Archive Label'],['dist/cart/index.html','CMS Portal Intro']]){
+  for(const [file,needle] of [['dist/index.html','CMS Popular Tools Heading'],['dist/blog/index.html','CMS Blog Archive Label'],['dist/cart/index.html','CMS Portal Intro']]){
     assert.ok(fs.readFileSync(file,'utf8').includes(needle),file+' missing '+needle);
   }
   for(const [file,needle] of [['dist/pages/index.html','CMS Pages Directory'],['dist/author/admin/index.html','CMS Author Archive']])
