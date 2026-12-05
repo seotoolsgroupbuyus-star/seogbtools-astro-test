@@ -2,7 +2,7 @@
   "hero": {
     "title": "Group Buy SEO Tools",
     "subtitle": "for Freelancers and Agencies",
-    "lead": "Access premium SEO, AI writing and creative tools through individual listings and six monthly packages. Research keywords with Semrush, investigate backlinks with Ahrefs, or explore software for content and design. Compare the tools, prices and access conditions before choosing a subscription.",
+    "lead": "Explore premium SEO, AI writing and creative tools through individual listings and six monthly packages. Use Semrush to research keywords, Ahrefs to investigate backlinks, or find software for content and design. Before subscribing, check the tools, prices and access conditions.",
     "primaryButton": "Get started",
     "secondaryButton": "View pricing",
     "stat2": "Reliable",
@@ -13,38 +13,38 @@
   "why": {
     "eyebrow": "Why Choose Us",
     "title": "Why Choose SEOGBTools for Group Buy SEO Tools?",
-    "lead": "Choose software with a clear understanding of what your subscription offers, how access works and where to get assistance.",
+    "lead": "Know what you are paying for, how to access your software and where to find help before choosing a subscription.",
     "cards": [
       {
         "title": "Research across multiple SEO disciplines",
-        "description": "Use the catalog to find keyword research, backlink intelligence, competitor analysis and technical SEO software for different stages of website optimization."
+        "description": "Find keyword research, backlink intelligence, competitor analysis and technical SEO software in the catalog for different stages of website optimization."
       },
       {
         "title": "Flexible software selection",
-        "description": "Choose individual access for a focused task or a package for workflows that combine SEO, writing and creative software."
+        "description": "Choose individual access for a specific task or a package for work that involves SEO, writing and creative software."
       },
       {
         "title": "Tool-specific access information",
-        "description": "Review product descriptions for the listed access method, usage allowances and any restrictions relevant to your research."
+        "description": "Check product descriptions for the access method, usage limits and any restrictions relevant to your research."
       },
       {
         "title": "Guidance before ordering",
-        "description": "Ask support about browser requirements, current availability and features needed for your project before completing checkout."
+        "description": "Before checkout, ask support about browser requirements, current availability and the features your project needs."
       },
       {
         "title": "Central member portal",
-        "description": "Continue to the member portal to review payment options, order a subscription and follow the activation instructions."
+        "description": "Go to the member portal to review payment options, subscribe and follow the activation instructions."
       },
       {
         "title": "Clear service conditions",
-        "description": "Review the published terms and refund policy before purchasing. Shared access is not identical to a dedicated vendor account."
+        "description": "Read the published terms and refund policy before buying. Shared access is not the same as a dedicated vendor account."
       }
     ]
   },
   "tools": {
     "eyebrow": "Tools Collection",
     "title": "Popular Group Buy SEO Tools",
-    "lead": "Compare keyword research platforms, backlink analysis software and tools for website audits. Open each listing to review its price and access details.",
+    "lead": "Compare keyword research platforms, backlink analysis software and website audit tools. Check each listing for pricing and access information.",
     "categories": [
       {
         "title": "Popular SEO Tools",
@@ -67,7 +67,7 @@
   "pricing": {
     "eyebrow": "Pricing Plans",
     "title": "Group Buy SEO Tools Pricing and Combo Plans",
-    "lead": "Compare six monthly plans for SEO research, content writing and design. Open a package to review its tools, monthly price and access conditions."
+    "lead": "Compare six monthly plans for SEO research, content writing and design. Open a package to see its tools, monthly price and access conditions."
   },
   "spotlight": {
     "eyebrow": "Tool spotlight",
@@ -77,7 +77,7 @@
   "how": {
     "eyebrow": "How it works",
     "title": "How Do Group Buy SEO Tools Work?",
-    "lead": "Start by identifying the software your project requires, then review the selected subscription and complete checkout through the member portal."
+    "lead": "Identify the software your project needs, review your chosen subscription and complete checkout through the member portal."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -94,7 +94,7 @@
     "quickTitle": "Explore SEO, AI and Creative Software",
     "categoryTitle": "Browse Tools by Category",
     "aboutTitle": "What Are Group Buy SEO Tools?",
-    "aboutText": "Group buy SEO tools provide shared software access rather than a separate vendor subscription for every customer. This model can reduce the cost of researching keywords, checking backlinks and planning content. Unlike dedicated accounts, shared access may have different credit allowances, export restrictions and project permissions. Review the access method, privacy requirements and vendor terms for the specific tool before subscribing.",
+    "aboutText": "Group buy SEO tools provide shared access to software instead of a separate vendor subscription for each customer. This model can reduce the cost of researching keywords, checking backlinks and planning content. Credit allowances, export restrictions and project permissions may differ from dedicated accounts. Review the access method, privacy requirements and vendor terms for each tool before subscribing.",
     "finderTitle": "Find the Right SEO Tools Plan",
     "compareTitle": "Single Tools vs Combo Plans",
     "savingsTitle": "Compare Your Subscription Costs",
@@ -106,7 +106,7 @@
     "ctaTitle": "Choose the SEO Tools That Fit Your Workflow",
     "checkoutStrip": {
       "title": "Online Checkout & WhatsApp Support",
-      "description": "Review available payment options in the member portal. Need help with payment or activation? Contact our team on WhatsApp."
+      "description": "Check payment options in the member portal. Need help with payment or activation? Contact our team on WhatsApp."
     }
   },
   "reviews": {
