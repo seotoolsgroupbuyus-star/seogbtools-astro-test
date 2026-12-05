@@ -10,7 +10,7 @@ export default defineConfig({
     hooks: {
       'astro:build:done': async ({ dir }) => {
         let removedBytes = 0;
-        for (const name of ['seogbtools-new-uploaded-images.zip', 'seogbtools-batch-1-product-images.zip']) {
+        for (const name of ['seogbtools-new-uploaded-images.zip', 'seogbtools-batch-1-product-images.zip', 'Ahrefs-Final-Matching-Images (1).zip']) {
           const file = fileURLToPath(new URL('assets/images/site/' + name, dir));
           if (fs.existsSync(file)) {
             removedBytes += fs.statSync(file).size;
