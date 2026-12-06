@@ -118,6 +118,7 @@ const structuredData=JSON.stringify({'@context':'https://schema.org','@graph':[
 if(!extraSchemas.some(s=>s['@type']==='FAQPage')){
  const section=body.match(/<h2\b[^>]*>\s*(?:Frequently asked questions|FAQs?)\s*<\/h2>([\s\S]*?)(?=<h2\b|$)/i)?.[1]||'';
  const pairs=[...section.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>\s*(?=<h3\b|<\/section|<\/div|$)/gi)].map(m=>({'@type':'Question',name:decodeEntities(strip(m[1])),acceptedAnswer:{'@type':'Answer',text:decodeEntities(strip(m[2]))}})).filter(q=>q.name&&q.acceptedAnswer.text);
+ if(plans.some(p=>link(p.slug)===pathname)){const accordion=section.match(/<div class="pkg-faq">([\s\S]*?)<\/div>/)?.[1]||'';for(const m of accordion.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)){const name=decodeEntities(strip(m[1])),text=decodeEntities(strip(m[2]));if(name&&text)pairs.push({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}});}}
  if(pairs.length>=2)extraSchemas=[...extraSchemas,{'@context':'https://schema.org','@type':'FAQPage',mainEntity:pairs}];
 }
 // Use the existing public catalog and blog hierarchy for structured breadcrumbs.
